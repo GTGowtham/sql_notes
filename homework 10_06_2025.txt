@@ -1,0 +1,60 @@
+homework 10_06_2025
+
+questions
+
+1)i need to find employee name, whose getting salary > avg salary
+2)i need to know how many employees getting salary > max salary of software engineer
+3)i need to know whose getting  salary of data scientist and < avg salary of data analyst
+4)i need to know find whose salary < employee name who name start with e
+5)i need to know find the employee name who getting salary < avg salary of employees age <20
+6)what is inner query and outer query
+7) what is sub query
+8)i need to find the emp name,dept whose getting salary < jane do and karen robinson
+9)i need to know emp name who getting salary > David Wilson
+10)i need to find emp name,whose getting salary > the salary who joined on 2021-08-12
+11) rename the column role to dept
+12) i need to find avg salary of hr dept
+13)i need to find how many employees join after 2021
+14)i need to find the employee name,whose getting salary > salary of max salary of los angeles;
+
+
+c_details , data table;
+
+1) i need to fiund the category which sold out morethan the avg sales
+2) i need to find customer name who purchased quantity 5 and sales above 260;
+
+                          answer-1
+
+1)select name,salary from employee where salary >(select avg(salary) from employee);
+2)select count(*) from employee where salary >(select max(salary) from employee where role='Software Engineer');
+3)select name from employee where salary < (select salary from employee where role='Data Scientist') and salary<(select avg(salary) from employee where role='Data Analyst');
+4) select name from employee where salary < (select salary from employee where name like "e%");
+5)select name,salary from employee where salary<(select avg(salary) from employee where age <20);
+6)select name,role from employee where salary < ( select salary from employee where name='Jane Do') and  salary < ( select salary from employee where name='Karen Robinson');
+7)select name from employee where salary > (select salary from employee where name='David Wilson');
+8)select name from employee where salary > ( select salary from employee where joining_date='2021-08-12');
+9)select avg(salary) as hr_dept_avg_salary from employee where department like "hr%";
+10)select name from employee where joining_date>'2021-12-31';
+11)select name from employee where salary>(select max(salary) from employee where location='Los Angeles');
+12) select distinct(category) from data where sales>(select avg(sales) from data);
+13)select c_name from data where quantity = 5 and sales>260;
+
+
+                 theory questions
+    innerquery
+
+1)Inner Query (Subquery)
+The query inside the parentheses
+
+It runs first
+
+Returns a value or set of values that the outer query will use
+
+   outerquery
+
+2)The main query that uses the result of the inner query
+
+It runs after the inner query
+
+Uses the result to filter or compute the final output
+

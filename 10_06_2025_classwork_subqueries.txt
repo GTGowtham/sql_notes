@@ -1,0 +1,34 @@
+10_06_2025_classwork_subqueries
+
+I need  to find the employee who getting salary > avg salary
+I need to find the employee name getting salary > sales dept
+
+                    answer-1
+1)select name,salary from employees3 where salary > (select avg(salary) from employees);
+2)select name,salary frpm employees3 where salary > (selct avg(salary) from employees3 where department='sales');
+
+
+
+i need employee who getting high salary above Charlie brown
+i need find emp name whose getting less than min salary of hr dept
+
+               answers-2
+
+1)select name from employees3 where salary > ( select salary from employees3 where name="charlie brown");
+
+2)select name from employees3 where salary > (select min(salary) from employees3 where department='hr');
+
+
+i need to find the emp name whose getting salary > max salary of hr dept and > Charlie brown
+
+
+i need to find emp id ,name salary and getting greater than avg salary and < than David Wilson
+
+i need find the emp name and dept whose  getting salary < average of hr dept and also salary less avg of it dept
+
+                  answers-3
+1)select name,salary from employees3 where salary>(select max(salary) from employees3 where department='hr') and salary>(select salary from employees3 where name ='charlie brown');
+
+2)select  EmployeeID,name,salary from employees3 where salary >(select avg(salary) from employees3)and salary <(select salary from employees3 where name='david wilson');
+
+3)select name,department from employees3 where salary < (select avg(salary) from employees3 where department ='hr') and salary < (select avg(salary) from employees3 where department ='it');

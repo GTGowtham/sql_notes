@@ -1,0 +1,90 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 19
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use employee_details;
+Database changed
+mysql> select * from employee;
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+| employee_id | name              | joining_date | age  | role                | location      | salary   |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+|           1 | John Smith        | 2020-01-15   |   30 | Software Engineer   | New York      | 80000.00 |
+|           2 | Jane Do           | 2019-03-22   |   28 | HR Manager          | Los Angeles   | 75000.00 |
+|           3 | Alice Johnson     | 2021-06-10   |   35 | Data Analyst        | Chicago       | 70000.00 |
+|           4 | Bob Brown         | 2022-02-05   |   40 | Project Manager     | Houston       | 90000.00 |
+|           5 | Charlie White     | 2023-05-30   |   26 | Intern              | Miami         | 30000.00 |
+|           6 | David Wilson      | 2021-08-12   |   32 | Software Engineer   | Seattle       | 82000.00 |
+|           7 | Emily Davis       | 2020-11-20   |   29 | HR Assistant        | San Francisco | 60000.00 |
+|           8 | Frank Miller      | 2019-07-15   |   38 | Data Scientist      | Boston        | 95000.00 |
+|           9 | Grace Lee         | 2022-03-18   |   31 | Project Coordinator | Denver        | 72000.00 |
+|          10 | Henry Garcia      | 2023-01-25   |   27 | Intern              | Austin        | 35000.00 |
+|          11 | Isabella Martinez | 2021-04-30   |   34 | Software Engineer   | New York      | 81000.00 |
+|          12 | Jack Thompson     | 2020-09-10   |   36 | HR Manager          | Los Angeles   | 77000.00 |
+|          13 | Karen Robinson    | 2021-12-05   |   29 | Data Analyst        | Chicago       | 71000.00 |
+|          14 | Liam Anderson     | 2022-05-15   |   41 | Project Manager     | Houston       | 92000.00 |
+|          15 | Mia Clark         | 2023-03-20   |   25 | Intern              | Miami         | 32000.00 |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+15 rows in set (0.00 sec)
+
+mysql> select count(*) as joined_after_22 from employee where joining_date>'2020-12-31';
++-----------------+
+| joined_after_22 |
++-----------------+
+|              10 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) as joined_after_22 from employee where joining_date>'2022-12-31';
++-----------------+
+| joined_after_22 |
++-----------------+
+|               3 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) as joined_after_sep20 from employee where joining_date>'2020-09-30';
++--------------------+
+| joined_after_sep20 |
++--------------------+
+|                 11 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> select timestampdiff(year,joining_date,curdate()) as years_worked,count(*) as no_of_employee from employee group by years_worked order by years_worked desc;
++--------------+----------------+
+| years_worked | no_of_employee |
++--------------+----------------+
+|            6 |              1 |
+|            5 |              2 |
+|            4 |              3 |
+|            3 |              6 |
+|            2 |              3 |
++--------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> select count(*) as work_more_than_2k_days where timestampdiff(days,joining_date,curdate()) as days_calculated and days_calculated >2000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'days,joining_date,curdate()) as days_calculated and days_calculated >2000' at line 1
+mysql> select count(*) as work_more_than_2k_days where timestampdiff(days,joining_date,curdate()) as days_calculated ,days_calculated >2000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'days,joining_date,curdate()) as days_calculated ,days_calculated >2000' at line 1
+mysql> select count(*) as work_more_than_2k_days where timestampdiff(days,joining_date,curdate())>2000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'days,joining_date,curdate())>2000' at line 1
+mysql> select count(*) as work_more_than_2k_days from employee where timestampdiff(days,joining_date,curdate())>2000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'days,joining_date,curdate())>2000' at line 1
+mysql> select count(*) as work_more_than_2k_days from employee where timestampdiff(day,joining_date,curdate())>2000;
++------------------------+
+| work_more_than_2k_days |
++------------------------+
+|                      2 |
++------------------------+
+1 row in set (0.00 sec)
+
+mysql>

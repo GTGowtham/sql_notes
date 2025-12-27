@@ -1,0 +1,99 @@
+12_06_2025_nulls
+
+check nulls and not null
+
+select * from nulls where salary is null;
+select * from nulls where salary is not null;
+select * from nulls where firstname is null;
+
+
+fillnull
+
+select salary,ifnull(salary,200) as updated_salary from nulls;
+
+select firstname,ifnull(firstname,"unknown") as updated_firstname from nulls;
+
+
+
+
+
+ firstname      middlename   o/p
+     a             null       a
+    null             b        b
+     c               d        c
+    null           null    unknown
+
+
+
+coalesce(firstname,middlename,"unknown")
+
+
+
+coalesce -> it will return first non blank rows
+
+
+coalesce:
+
+select firstname,middlename,coalesce(firstname,middlename,"unknown") as name from nulls;
++-----------+------------+---------+
+| firstname | middlename | name    |
++-----------+------------+---------+
+| NULL      | John       | John    |
+| Alice     | NULL       | Alice   |
+| NULL      | Bob        | Bob     |
+| Charlie   | NULL       | Charlie |
+| NULL      | David      | David   |
++-----------+------------+---------+
+
+
+update null values:
+
+update nulls set salary ifnull(salary,200) where firstname='alice';
+
+
+joins nulls:
+
+select p.name,sum(s.quantity) from products p left join sales s on p.product_id=s.product_id group by p.name;
+
+select p.name,sum(s.quantity) from products p left join sales s on p.product_id=s.product_id group by p.name having sum(quantity) is null;
+
+
+
+view -> virtual table
+
+security purpose
+create view new as (select c_name,quantity,sales from data);
+
+
+
+
+                       task:
+what is view?advantages of view? reflection of view existing_table or new_table?
+
+
+view table with complex query(joins):
+
+create view new as (select c.trainer,s.name,s.fees from course c inner join student s on s.course_id=c.course_id);
+
+ 
+   task
+index:
+1)cluster index ?
+2)non cluster index? 
+3)tcl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

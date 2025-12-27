@@ -1,0 +1,301 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 23
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| c_details          |
+| code               |
+| course_details     |
+| emp3               |
+| employee_details   |
+| information_schema |
+| mysql              |
+| new_database_name  |
+| paras_ads          |
+| performance_schema |
+| sla                |
+| sla2               |
+| sql_tutorials      |
+| student            |
+| sys                |
+| test               |
+| world              |
++--------------------+
+17 rows in set (0.05 sec)
+
+mysql> use employee_details;
+Database changed
+mysql> select * from employee;
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+| employee_id | name              | joining_date | age  | role                | location  | salary   |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+|           1 | John Smith        | 2020-01-15   |   30 | Software Engineer   | New York  | 80000.00 |
+|           2 | Jane Do           | 2019-03-22   |   28 | HR Manager          | Los Angeles  | 75000.00 |
+|           3 | Alice Johnson     | 2021-06-10   |   35 | Data Analyst        | Chicago  | 70000.00 |
+|           4 | Bob Brown         | 2022-02-05   |   40 | Project Manager     | Houston  | 90000.00 |
+|           5 | Charlie White     | 2023-05-30   |   26 | Intern              | Miami  | 30000.00 |
+|           6 | David Wilson      | 2021-08-12   |   32 | Software Engineer   | Seattle  | 82000.00 |
+|           7 | Emily Davis       | 2020-11-20   |   29 | HR Assistant        | San Francisco | 60000.00 |
+|           8 | Frank Miller      | 2019-07-15   |   38 | Data Scientist      | Boston  | 95000.00 |
+|           9 | Grace Lee         | 2022-03-18   |   31 | Project Coordinator | Denver  | 72000.00 |
+|          10 | Henry Garcia      | 2023-01-25   |   27 | Intern              | Austin  | 35000.00 |
+|          11 | Isabella Martinez | 2021-04-30   |   34 | Software Engineer   | New York  | 81000.00 |
+|          12 | Jack Thompson     | 2020-09-10   |   36 | HR Manager          | Los Angeles  | 77000.00 |
+|          13 | Karen Robinson    | 2021-12-05   |   29 | Data Analyst        | Chicago  | 71000.00 |
+|          14 | Liam Anderson     | 2022-05-15   |   41 | Project Manager     | Houston  | 92000.00 |
+|          15 | Mia Clark         | 2023-03-20   |   25 | Intern              | Miami  | 32000.00 |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+15 rows in set (0.00 sec)
+
+mysql> select name,salary from employee where salary >(select avg(salary) from employee);
++-------------------+----------+
+| name              | salary   |
++-------------------+----------+
+| John Smith        | 80000.00 |
+| Jane Do           | 75000.00 |
+| Alice Johnson     | 70000.00 |
+| Bob Brown         | 90000.00 |
+| David Wilson      | 82000.00 |
+| Frank Miller      | 95000.00 |
+| Grace Lee         | 72000.00 |
+| Isabella Martinez | 81000.00 |
+| Jack Thompson     | 77000.00 |
+| Karen Robinson    | 71000.00 |
+| Liam Anderson     | 92000.00 |
++-------------------+----------+
+11 rows in set (0.01 sec)
+
+mysql> select count(*) from employee where salary >(select max(salary) from employee where role='Software Engineer');
++----------+
+| count(*) |
++----------+
+|        3 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> select name from employee where salary > ( select salary from employee where role='Data Analyst' and role='Data Scientist');
+Empty set (0.00 sec)
+
+mysql> select name from employee where salary < ( select salary from employee where role='Data Analyst' and role='Data Scientist');
+Empty set (0.00 sec)
+
+mysql> select name from employee where salary > (select salary from employee where role='Data Scientist') and salary(select avg(salary) from employee where role='Data Analyst');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near 'select avg(salary) from employee where role='Data Analyst')' at line 1
+mysql> select name from employee where salary > (select salary from employee where role='Data Scientist') and salary>(select avg(salary) from employee where role='Data Analyst');
+Empty set (0.03 sec)
+
+mysql> select name from employee where salary < (select salary from employee where role='Data Scientist') and salary<(select avg(salary) from employee where role='Data Analyst');
++---------------+
+| name          |
++---------------+
+| Alice Johnson |
+| Charlie White |
+| Emily Davis   |
+| Henry Garcia  |
+| Mia Clark     |
++---------------+
+5 rows in set (0.01 sec)
+
+mysql> select name from employee where salary < (select salary from employee where name like "e%");
++---------------+
+| name          |
++---------------+
+| Charlie White |
+| Henry Garcia  |
+| Mia Clark     |
++---------------+
+3 rows in set (0.00 sec)
+
+mysql> select name,salary from employee where salary<(select avg(salary) from employee where age <20);
+Empty set (0.00 sec)
+
+mysql> select name,department from employee where salary < ( select salary from employee where name='Jane Do') and  salary < ( select salary from employee where name='Karen Robinson');
+ERROR 1054 (42S22): Unknown column 'department' in 'field list'
+mysql> select name,role from employee where salary < ( select salary from employee where name='Jane Do') and  salary < ( select salary from employee where name='Karen Robinson');
++---------------+--------------+
+| name          | role         |
++---------------+--------------+
+| Alice Johnson | Data Analyst |
+| Charlie White | Intern       |
+| Emily Davis   | HR Assistant |
+| Henry Garcia  | Intern       |
+| Mia Clark     | Intern       |
++---------------+--------------+
+5 rows in set (0.01 sec)
+
+mysql> select name from employee where salary > (select salary from employee where name='David Wilson');
++---------------+
+| name          |
++---------------+
+| Bob Brown     |
+| Frank Miller  |
+| Liam Anderson |
++---------------+
+3 rows in set (0.00 sec)
+
+mysql> select name from employee where salary > ( select salary from employee where joining_date='2021-08-12');
++---------------+
+| name          |
++---------------+
+| Bob Brown     |
+| Frank Miller  |
+| Liam Anderson |
++---------------+
+3 rows in set (0.01 sec)
+
+mysql> alter table employee rename column role to department;
+Query OK, 0 rows affected (0.16 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee;
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+| employee_id | name              | joining_date | age  | department          | location  | salary   |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+|           1 | John Smith        | 2020-01-15   |   30 | Software Engineer   | New York  | 80000.00 |
+|           2 | Jane Do           | 2019-03-22   |   28 | HR Manager          | Los Angeles  | 75000.00 |
+|           3 | Alice Johnson     | 2021-06-10   |   35 | Data Analyst        | Chicago  | 70000.00 |
+|           4 | Bob Brown         | 2022-02-05   |   40 | Project Manager     | Houston  | 90000.00 |
+|           5 | Charlie White     | 2023-05-30   |   26 | Intern              | Miami  | 30000.00 |
+|           6 | David Wilson      | 2021-08-12   |   32 | Software Engineer   | Seattle  | 82000.00 |
+|           7 | Emily Davis       | 2020-11-20   |   29 | HR Assistant        | San Francisco | 60000.00 |
+|           8 | Frank Miller      | 2019-07-15   |   38 | Data Scientist      | Boston  | 95000.00 |
+|           9 | Grace Lee         | 2022-03-18   |   31 | Project Coordinator | Denver  | 72000.00 |
+|          10 | Henry Garcia      | 2023-01-25   |   27 | Intern              | Austin  | 35000.00 |
+|          11 | Isabella Martinez | 2021-04-30   |   34 | Software Engineer   | New York  | 81000.00 |
+|          12 | Jack Thompson     | 2020-09-10   |   36 | HR Manager          | Los Angeles  | 77000.00 |
+|          13 | Karen Robinson    | 2021-12-05   |   29 | Data Analyst        | Chicago  | 71000.00 |
+|          14 | Liam Anderson     | 2022-05-15   |   41 | Project Manager     | Houston  | 92000.00 |
+|          15 | Mia Clark         | 2023-03-20   |   25 | Intern              | Miami  | 32000.00 |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+15 rows in set (0.00 sec)
+
+mysql> select avg(salary) as hr_dept_avg_salary from employee where department like "hr%";
++--------------------+
+| hr_dept_avg_salary |
++--------------------+
+|       70666.666667 |
++--------------------+
+1 row in set (0.01 sec)
+
+mysql> select name from employee where joining_date>'2021-12-31';
++---------------+
+| name          |
++---------------+
+| Bob Brown     |
+| Charlie White |
+| Grace Lee     |
+| Henry Garcia  |
+| Liam Anderson |
+| Mia Clark     |
++---------------+
+6 rows in set (0.00 sec)
+
+mysql> select name,salary from employee where salary>(select max(salary) from employee wherelocation='Los Angeles');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near '='Los Angeles')' at line 1
+mysql> select name from employee where salary>(select max(salary) from employee wherelocation='Los Angeles');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near '='Los Angeles')' at line 1
+mysql> select name from employee where salary>(select max(salary) from employee where location='Los Angeles');
++-------------------+
+| name              |
++-------------------+
+| John Smith        |
+| Bob Brown         |
+| David Wilson      |
+| Frank Miller      |
+| Isabella Martinez |
+| Liam Anderson     |
++-------------------+
+6 rows in set (0.01 sec)
+
+mysql> select name,salary from employee where salary>(select max(salary) from employee where location='Los Angeles');
++-------------------+----------+
+| name              | salary   |
++-------------------+----------+
+| John Smith        | 80000.00 |
+| Bob Brown         | 90000.00 |
+| David Wilson      | 82000.00 |
+| Frank Miller      | 95000.00 |
+| Isabella Martinez | 81000.00 |
+| Liam Anderson     | 92000.00 |
++-------------------+----------+
+6 rows in set (0.00 sec)
+
+mysql> use c_details;
+Database changed
+mysql> select * from data;
++---------+------------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name           | location      | category    | unitprice | quantity | sales |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+|       1 | Sarah Lee        | Mexico City   | Electronics |       150 |        1 |   150 |
+|       2 | Michael Wong     | Toronto       | Furniture   |       300 |        1 |   300 |
+|       3 | Emily Davis      | San Francisco | Furniture   |       150 |        3 |   450 |
+|       4 | David Kim        | Vancouver     | Clothing    |        50 |        5 |   250 |
+|       5 | Sophia Patel     | Tokyo         | Electronics |       250 |        2 |   500 |
+|       6 | Liam Nguyen      | Mexico City   | Furniture   |       400 |        1 |   400 |
+|       7 | Isabella Rossi   | Toronto       | Clothing    |        75 |        3 |   225 |
+|       8 | Ethan Müller     | San Francisco | Electronics |       180 |        2 |   360 |
+|       9 | Olivia Sato      | Vancouver     | Furniture   |       350 |        1 |   350 |
+|      10 | Noah Dupont      | Tokyo         | Clothing    |        60 |        4 |   240 |
+|      11 | Emma Hernandez   | Mexico City   | Electronics |       220 |        2 |   440 |
+|      12 | Jacob Kowalski   | Toronto       | Furniture   |       280 |        2 |   560 |
+|      13 | Ava Morales      | San Francisco | Clothing    |        55 |        5 |   275 |
+|      14 | William Tanaka   | Vancouver     | Electronics |       190 |        3 |   570 |
+|      15 | Mia Dupuis       | Tokyo         | Furniture   |       320 |        1 |   320 |
+|      16 | Alexander Ivanov | Mexico City   | Clothing    |        65 |        4 |   260 |
+|      17 | Isabella Garcia  | Toronto       | Electronics |       230 |        2 |   460 |
+|      18 | Daniel Moreno    | San Francisco | Furniture   |       290 |        2 |   580 |
+|      19 | Sophia Nguyen    | Vancouver     | Clothing    |        70 |        3 |   210 |
+|      20 | John Smith       | Tokyo         | Electronics |       200 |        2 |   400 |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+20 rows in set (0.00 sec)
+
+mysql> select category from data where sales>(select avg(sales) from data);
++-------------+
+| category    |
++-------------+
+| Furniture   |
+| Electronics |
+| Furniture   |
+| Electronics |
+| Furniture   |
+| Electronics |
+| Electronics |
+| Furniture   |
+| Electronics |
++-------------+
+9 rows in set (0.00 sec)
+
+mysql> select distinct(category) from data where sales>(select avg(sales) from data);
++-------------+
+| category    |
++-------------+
+| Furniture   |
+| Electronics |
++-------------+
+2 rows in set (0.01 sec)
+
+mysql> select name from data where sales where quantity = 5 and sales>260;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near 'where quantity = 5 and sales>260' at line 1
+mysql> select name from data where quantity = 5 and sales>260;
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> select c_name from data where quantity = 5 and sales>260;
++-------------+
+| c_name      |
++-------------+
+| Ava Morales |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>

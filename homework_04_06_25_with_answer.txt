@@ -1,0 +1,17 @@
+homework_04_06_25
+
+1)i need  number of employee joined after 2022
+2)i need  number of employee joined after September 2020
+3)i need working of employee in terms of years
+4)i need how many employee who working more than 2k days
+5)what is word use of curdate,curtime,datediff,timestampdiff
+
+answer
+
+1) select count(*) as joined_after_22 from employee where joining_date>'2022-12-31';
+
+2)select count(*) as joined_after_sep20 from employee where joining_date>'2020-09-30';
+
+3)select timestampdiff(year,joining_date,curdate()) as years_worked,count(*) as no_of_employee from employee group by years_worked order by years_worked desc;
+
+4)select count(*) as work_more_than_2k_days from employee where timestampdiff(day,joining_date,curdate())>2000;

@@ -1,0 +1,89 @@
+aggregate function
+
+sum
+min
+max
+count
+average
+
+1)sum:
+
+select sum(sales) from data;
+
+2)max:
+
+select max(sales) from data;
+
+3)avg:
+
+select avg(sales) from data;
+
+4)quantity:
+
+select sum(quantity) from data;
+
+
+sample table
+
+course   fees
+
+DA        10000
+DS        20000
+DA        10000
+DS        20000
+DA        10000
+
+total fees:
+select sum(fees) from table;
+
+1)each category
+
+select course,sum(fees) from table group by course;
+
+
+
+
+
+question set-1
+
+i need total sales for each category
+i need the min quantity for each location
+i need average sales for each category
+i need total sales for each category quantity >1
+i need min quantity for each location sales above 300
+i need total for each location where sales start from 300 to 500
+
+
+answer set-1
+1) select category,sum(sales) from data group by category;
+2) select location,min(quantity) from data group by location;
+3) select category,avg(sales) from data group by category;
+4) select category,sum(sales) from data where quantity>1 group by category;
+5)select location,min(quantity) from data where sales>300  group by location;
+6)select location,sum(sales) from data where sales between 300 and 500 group by location;
+
+set-2
+
+i need the total sale for each location total sales above 200
+i need total sales each llocation where sales above 200
+i need total quantity for each category where unit price above 150
+i need total unitprice for each location
+i need total total sales for each location only for furniture
+i need total quantity for each category where unitprice 150 and total quantity >10 
+
+answer set-2
+
+1)select location,sum(sales) from data group by location having sum(sales)>200;
+2)select location,sum(sales) from data where sales>200 group by location;
+3)select category,sum(quantity) from data where unitprice>150 group by category;
+4)select location,sum(unitprice) from data group by location;
+5)select location,sum(sales) from data where category="furniture" group by location;
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,122 @@
+mysql> create database sla2;
+Query OK, 1 row affected (0.07 sec)
+
+mysql> use sla2;
+Database changed
+mysql> create table emp2(id int unique,name char(10) not null,course char(10) not null,fees int not null);
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> insert into emp2 values((1,"Abi","DA",10,000),(2,"Alex","DA",10,000),(3,"jagan","DS",20,000),(4,"sanjay","DS",20,000));
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> insert into emp2 values(1,"Abi","DA",10,000),(2,"Alex","DA",10,000),(3,"jagan","DS",20,000),(4,"sanjay","DS",20,000);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> insert into emp2 values(1,"Abi","DA",10000),(2,"Alex","DA",10000),(3,"jagan","DS",20000),(4,"sanjay","DS",20000);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp2;
++------+--------+--------+-------+
+| id   | name   | course | fees  |
++------+--------+--------+-------+
+|    1 | Abi    | DA     | 10000 |
+|    2 | Alex   | DA     | 10000 |
+|    3 | jagan  | DS     | 20000 |
+|    4 | sanjay | DS     | 20000 |
++------+--------+--------+-------+
+4 rows in set (0.01 sec)
+
+mysql> alter table emp rename column course to courses
+    -> ^C
+mysql> alter table emp rename column course to courses;
+ERROR 1146 (42S02): Table 'sla2.emp' doesn't exist
+mysql> alter table emp2 rename column course to courses;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp2;
++------+--------+---------+-------+
+| id   | name   | courses | fees  |
++------+--------+---------+-------+
+|    1 | Abi    | DA      | 10000 |
+|    2 | Alex   | DA      | 10000 |
+|    3 | jagan  | DS      | 20000 |
+|    4 | sanjay | DS      | 20000 |
++------+--------+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> update emp2 set courses="DS" where name="Alex";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from emp2;
++------+--------+---------+-------+
+| id   | name   | courses | fees  |
++------+--------+---------+-------+
+|    1 | Abi    | DA      | 10000 |
+|    2 | Alex   | DS      | 10000 |
+|    3 | jagan  | DS      | 20000 |
+|    4 | sanjay | DS      | 20000 |
++------+--------+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> update emp2 set fees=15000 where name="jagan";
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from emp2;
++------+--------+---------+-------+
+| id   | name   | courses | fees  |
++------+--------+---------+-------+
+|    1 | Abi    | DA      | 10000 |
+|    2 | Alex   | DS      | 10000 |
+|    3 | jagan  | DS      | 15000 |
+|    4 | sanjay | DS      | 20000 |
++------+--------+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> alter table emp1 modify column name char(20);
+ERROR 1146 (42S02): Table 'sla2.emp1' doesn't exist
+mysql> alter table emp2 modify column name char(20);
+Query OK, 4 rows affected (0.13 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> desc emp2;
++---------+----------+------+-----+---------+-------+
+| Field   | Type     | Null | Key | Default | Extra |
++---------+----------+------+-----+---------+-------+
+| id      | int      | YES  | UNI | NULL    |       |
+| name    | char(20) | YES  |     | NULL    |       |
+| courses | char(10) | NO   |     | NULL    |       |
+| fees    | int      | NO   |     | NULL    |       |
++---------+----------+------+-----+---------+-------+
+4 rows in set (0.03 sec)
+
+mysql> alter table emp1 to sla;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to sla' at line 1
+mysql> alter table emp1 into sla;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'into sla' at line 1
+mysql> alter table emp2 rename sla;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> show tables;
++----------------+
+| Tables_in_sla2 |
++----------------+
+| sla            |
++----------------+
+1 row in set (0.01 sec)
+
+mysql> alter table sla  drop column id;
+Query OK, 0 rows affected (0.17 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from sla;
++--------+---------+-------+
+| name   | courses | fees  |
++--------+---------+-------+
+| Abi    | DA      | 10000 |
+| Alex   | DS      | 10000 |
+| jagan  | DS      | 15000 |
+| sanjay | DS      | 20000 |
++--------+---------+-------+
+4 rows in set (0.02 sec)

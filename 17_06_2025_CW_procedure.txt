@@ -1,0 +1,43 @@
+----------------------------------------------------------------PROCEDURE--------------------------------------------
+
+
+
+IN and OUT Parametes
+
+
+1. IN Example
+-------------
+ 
+DELIMITER ##
+CREATE PROCEDURE sla_1(IN input_id INT)
+BEGIN
+    SELECT * FROM data WHERE orderid = input_id;
+END ##
+
+DELIMITER ;
+
+output
+------
+call sla_1(6);
+
+
+2. IN and OUT Examble
+----------------------
+
+DELIMITER ##
+
+CREATE PROCEDURE sla_3(IN input_id INT, OUT abc INT)
+BEGIN
+    SELECT total INTO abc FROM data WHERE orderid = input_id;
+END ##
+
+DELIMITER ;
+
+For Output
+-----------
+----First set varaibles
+
+SET @ans = 0;
+call sla_3(4, @ans);
+--- for output 
+select @ans;

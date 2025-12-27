@@ -1,0 +1,243 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| c_details          |
+| code               |
+| employee_details   |
+| information_schema |
+| mysql              |
+| new_database_name  |
+| paras_ads          |
+| performance_schema |
+| sla                |
+| sla2               |
+| sql_tutorials      |
+| student            |
+| sys                |
+| test               |
+| world              |
++--------------------+
+15 rows in set (0.01 sec)
+
+mysql> use employee_details;
+Database changed
+mysql> show tables;
++----------------------------+
+| Tables_in_employee_details |
++----------------------------+
+| employee                   |
++----------------------------+
+1 row in set (0.01 sec)
+
+mysql> select * from employee;
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+| employee_id | name              | joining_date | age  | role                | location      | salary   |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+|           1 | John Smith        | 2020-01-15   |   30 | Software Engineer   | New York      | 80000.00 |
+|           2 | Jane Do           | 2019-03-22   |   28 | HR Manager          | Los Angeles   | 75000.00 |
+|           3 | Alice Johnson     | 2021-06-10   |   35 | Data Analyst        | Chicago       | 70000.00 |
+|           4 | Bob Brown         | 2022-02-05   |   40 | Project Manager     | Houston       | 90000.00 |
+|           5 | Charlie White     | 2023-05-30   |   26 | Intern              | Miami         | 30000.00 |
+|           6 | David Wilson      | 2021-08-12   |   32 | Software Engineer   | Seattle       | 82000.00 |
+|           7 | Emily Davis       | 2020-11-20   |   29 | HR Assistant        | San Francisco | 60000.00 |
+|           8 | Frank Miller      | 2019-07-15   |   38 | Data Scientist      | Boston        | 95000.00 |
+|           9 | Grace Lee         | 2022-03-18   |   31 | Project Coordinator | Denver        | 72000.00 |
+|          10 | Henry Garcia      | 2023-01-25   |   27 | Intern              | Austin        | 35000.00 |
+|          11 | Isabella Martinez | 2021-04-30   |   34 | Software Engineer   | New York      | 81000.00 |
+|          12 | Jack Thompson     | 2020-09-10   |   36 | HR Manager          | Los Angeles   | 77000.00 |
+|          13 | Karen Robinson    | 2021-12-05   |   29 | Data Analyst        | Chicago       | 71000.00 |
+|          14 | Liam Anderson     | 2022-05-15   |   41 | Project Manager     | Houston       | 92000.00 |
+|          15 | Mia Clark         | 2023-03-20   |   25 | Intern              | Miami         | 32000.00 |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+15 rows in set (0.00 sec)
+
+mysql> select employee_id,name where age between 35 and 45;
+ERROR 1054 (42S22): Unknown column 'employee_id' in 'field list'
+mysql> select employee_id,name from employee where age between 35 and 45;
++-------------+---------------+
+| employee_id | name          |
++-------------+---------------+
+|           3 | Alice Johnson |
+|           4 | Bob Brown     |
+|           8 | Frank Miller  |
+|          12 | Jack Thompson |
+|          14 | Liam Anderson |
++-------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select name,joining_date from employee where salary between 70000 and 85000;
++-------------------+--------------+
+| name              | joining_date |
++-------------------+--------------+
+| John Smith        | 2020-01-15   |
+| Jane Do           | 2019-03-22   |
+| Alice Johnson     | 2021-06-10   |
+| David Wilson      | 2021-08-12   |
+| Grace Lee         | 2022-03-18   |
+| Isabella Martinez | 2021-04-30   |
+| Jack Thompson     | 2020-09-10   |
+| Karen Robinson    | 2021-12-05   |
++-------------------+--------------+
+8 rows in set (0.00 sec)
+
+mysql> select name,joining_date,salary from employee role="Data Analyst";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '="Data Analyst"' at line 1
+mysql> select name,joining_date,salary from employee where role="Data Analyst";
++----------------+--------------+----------+
+| name           | joining_date | salary   |
++----------------+--------------+----------+
+| Alice Johnson  | 2021-06-10   | 70000.00 |
+| Karen Robinson | 2021-12-05   | 71000.00 |
++----------------+--------------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select name from employee where salary>80000;
++-------------------+
+| name              |
++-------------------+
+| Bob Brown         |
+| David Wilson      |
+| Frank Miller      |
+| Isabella Martinez |
+| Liam Anderson     |
++-------------------+
+5 rows in set (0.00 sec)
+
+mysql> select name,joining_date from employee where age>27 and salary>74000;
++-------------------+--------------+
+| name              | joining_date |
++-------------------+--------------+
+| John Smith        | 2020-01-15   |
+| Jane Do           | 2019-03-22   |
+| Bob Brown         | 2022-02-05   |
+| David Wilson      | 2021-08-12   |
+| Frank Miller      | 2019-07-15   |
+| Isabella Martinez | 2021-04-30   |
+| Jack Thompson     | 2020-09-10   |
+| Liam Anderson     | 2022-05-15   |
++-------------------+--------------+
+8 rows in set (0.00 sec)
+
+mysql> select name,salary from employee where name like "c%";
++---------------+----------+
+| name          | salary   |
++---------------+----------+
+| Charlie White | 30000.00 |
++---------------+----------+
+1 row in set (0.01 sec)
+
+mysql> select name,location,salary from employee where role like "%d";
+Empty set (0.00 sec)
+
+mysql> select name,location,salary from employee where role like "%D";
+Empty set (0.00 sec)
+
+mysql> select name,location,salary from employee where role like "D%";
++----------------+----------+----------+
+| name           | location | salary   |
++----------------+----------+----------+
+| Alice Johnson  | Chicago  | 70000.00 |
+| Frank Miller   | Boston   | 95000.00 |
+| Karen Robinson | Chicago  | 71000.00 |
++----------------+----------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select name,joining_date,role where role like "%manager";
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> select name,joining_date,role from employee where role like "%manager";
++---------------+--------------+-----------------+
+| name          | joining_date | role            |
++---------------+--------------+-----------------+
+| Jane Do       | 2019-03-22   | HR Manager      |
+| Bob Brown     | 2022-02-05   | Project Manager |
+| Jack Thompson | 2020-09-10   | HR Manager      |
+| Liam Anderson | 2022-05-15   | Project Manager |
++---------------+--------------+-----------------+
+4 rows in set (0.00 sec)
+
+mysql> select name,role from employee where name like "%a%";
++-------------------+---------------------+
+| name              | role                |
++-------------------+---------------------+
+| Jane Do           | HR Manager          |
+| Alice Johnson     | Data Analyst        |
+| Charlie White     | Intern              |
+| David Wilson      | Software Engineer   |
+| Emily Davis       | HR Assistant        |
+| Frank Miller      | Data Scientist      |
+| Grace Lee         | Project Coordinator |
+| Henry Garcia      | Intern              |
+| Isabella Martinez | Software Engineer   |
+| Jack Thompson     | HR Manager          |
+| Karen Robinson    | Data Analyst        |
+| Liam Anderson     | Project Manager     |
+| Mia Clark         | Intern              |
++-------------------+---------------------+
+13 rows in set (0.00 sec)
+
+mysql> select employee_id from employee where joining_date between 2021-06-10 and 2022-02-05;
+Empty set, 2 warnings (0.01 sec)
+
+mysql> select employee_id from employee where joining_date between '2021-06-10' and '2022-02-05';
++-------------+
+| employee_id |
++-------------+
+|           3 |
+|           4 |
+|           6 |
+|          13 |
++-------------+
+4 rows in set (0.00 sec)
+
+mysql> select name,joining_date from employee where location="San Francisco";
++-------------+--------------+
+| name        | joining_date |
++-------------+--------------+
+| Emily Davis | 2020-11-20   |
++-------------+--------------+
+1 row in set (0.00 sec)
+
+mysql> select name,location,salary from employee where name like "jack%";
++---------------+-------------+----------+
+| name          | location    | salary   |
++---------------+-------------+----------+
+| Jack Thompson | Los Angeles | 77000.00 |
++---------------+-------------+----------+
+1 row in set (0.00 sec)
+
+mysql> select name,role from employee where age=26;
++---------------+--------+
+| name          | role   |
++---------------+--------+
+| Charlie White | Intern |
++---------------+--------+
+1 row in set (0.00 sec)
+
+mysql> select name from employee name like "___c%";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like "___c%"' at line 1
+mysql> select name from employee name like '___c%';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like '___c%'' at line 1
+mysql> select name from employee where name like '___c%';
++---------------+
+| name          |
++---------------+
+| Alice Johnson |
+| Grace Lee     |
++---------------+
+2 rows in set (0.00 sec)
+
+mysql>

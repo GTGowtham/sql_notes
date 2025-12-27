@@ -1,0 +1,17 @@
+1)i need employee id & name where working age 35 to 40
+2)i need employee name & joindate who is getting salary 70k to 85k
+3)i need employee,name,joindate salary for data analyst
+4) write down sql coding order 
+5)i need employee name whose getting salary above getting above 80k
+6)i need employee name,joindate whose age is above 27 and salary above 74k
+7)i need employee name & salary start with 'c'
+8)i need employee name location,salary where role start with 'D'
+9) i need employee name,joindate role is ends with 'manager'
+10)i need employee name and role who has 'a' in their name 
+11)i need emp id whose join date between 2021/6/10 to 2022/2/05
+12)i need emp_name & join date working in new York
+13) i need emp_name who work in sanfrancisco
+14)i need emp_name location,salary whose name start with jack
+15)i need emp_name & role whose age is 26
+16)i need emp_name whose 4th letter is 'c'
+

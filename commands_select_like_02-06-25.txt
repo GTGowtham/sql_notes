@@ -1,0 +1,417 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases
+    -> ^C
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| c_details          |
+| code               |
+| information_schema |
+| mysql              |
+| new_database_name  |
+| paras_ads          |
+| performance_schema |
+| sla                |
+| sla2               |
+| sql_tutorials      |
+| student            |
+| sys                |
+| test               |
+| world              |
++--------------------+
+14 rows in set (0.05 sec)
+
+mysql> use c_details;
+Database changed
+mysql> show tables;
++---------------------+
+| Tables_in_c_details |
++---------------------+
+| data                |
++---------------------+
+1 row in set (0.02 sec)
+
+mysql> select * from data;
++---------+------------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name           | location      | category    | unitprice | quantity | total |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+|       1 | Sarah Lee        | Mexico City   | Electronics |       150 |        1 |   150 |
+|       2 | Michael Wong     | Toronto       | Furniture   |       300 |        1 |   300 |
+|       3 | Emily Davis      | San Francisco | Furniture   |       150 |        3 |   450 |
+|       4 | David Kim        | Vancouver     | Clothing    |        50 |        5 |   250 |
+|       5 | Sophia Patel     | Tokyo         | Electronics |       250 |        2 |   500 |
+|       6 | Liam Nguyen      | Mexico City   | Furniture   |       400 |        1 |   400 |
+|       7 | Isabella Rossi   | Toronto       | Clothing    |        75 |        3 |   225 |
+|       8 | Ethan Müller     | San Francisco | Electronics |       180 |        2 |   360 |
+|       9 | Olivia Sato      | Vancouver     | Furniture   |       350 |        1 |   350 |
+|      10 | Noah Dupont      | Tokyo         | Clothing    |        60 |        4 |   240 |
+|      11 | Emma Hernandez   | Mexico City   | Electronics |       220 |        2 |   440 |
+|      12 | Jacob Kowalski   | Toronto       | Furniture   |       280 |        2 |   560 |
+|      13 | Ava Morales      | San Francisco | Clothing    |        55 |        5 |   275 |
+|      14 | William Tanaka   | Vancouver     | Electronics |       190 |        3 |   570 |
+|      15 | Mia Dupuis       | Tokyo         | Furniture   |       320 |        1 |   320 |
+|      16 | Alexander Ivanov | Mexico City   | Clothing    |        65 |        4 |   260 |
+|      17 | Isabella Garcia  | Toronto       | Electronics |       230 |        2 |   460 |
+|      18 | Daniel Moreno    | San Francisco | Furniture   |       290 |        2 |   580 |
+|      19 | Sophia Nguyen    | Vancouver     | Clothing    |        70 |        3 |   210 |
+|      20 | John Smith       | Tokyo         | Electronics |       200 |        2 |   400 |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+20 rows in set (0.01 sec)
+
+mysql> select c_name,quantity,total from data;
++------------------+----------+-------+
+| c_name           | quantity | total |
++------------------+----------+-------+
+| Sarah Lee        |        1 |   150 |
+| Michael Wong     |        1 |   300 |
+| Emily Davis      |        3 |   450 |
+| David Kim        |        5 |   250 |
+| Sophia Patel     |        2 |   500 |
+| Liam Nguyen      |        1 |   400 |
+| Isabella Rossi   |        3 |   225 |
+| Ethan Müller     |        2 |   360 |
+| Olivia Sato      |        1 |   350 |
+| Noah Dupont      |        4 |   240 |
+| Emma Hernandez   |        2 |   440 |
+| Jacob Kowalski   |        2 |   560 |
+| Ava Morales      |        5 |   275 |
+| William Tanaka   |        3 |   570 |
+| Mia Dupuis       |        1 |   320 |
+| Alexander Ivanov |        4 |   260 |
+| Isabella Garcia  |        2 |   460 |
+| Daniel Moreno    |        2 |   580 |
+| Sophia Nguyen    |        3 |   210 |
+| John Smith       |        2 |   400 |
++------------------+----------+-------+
+20 rows in set (0.00 sec)
+
+mysql> select * from data where category="electronics" and location="tokyo";
++---------+--------------+----------+-------------+-----------+----------+-------+
+| orderid | c_name       | location | category    | unitprice | quantity | total |
++---------+--------------+----------+-------------+-----------+----------+-------+
+|       5 | Sophia Patel | Tokyo    | Electronics |       250 |        2 |   500 |
+|      20 | John Smith   | Tokyo    | Electronics |       200 |        2 |   400 |
++---------+--------------+----------+-------------+-----------+----------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select c_name,unitprice,sales where unitprice>200 and sales>30;
+ERROR 1054 (42S22): Unknown column 'c_name' in 'field list'
+mysql> alter table data column rename total to  sales;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'column rename total to  sales' at line 1
+mysql> alter table data rename column total to sales;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select c_name,unitprice,sales where unitprice>200 and sales>30;
+ERROR 1054 (42S22): Unknown column 'c_name' in 'field list'
+mysql> DESCRIBE your_table_name;
+ERROR 1146 (42S02): Table 'c_details.your_table_name' doesn't exist
+mysql> desc data;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| orderid   | int         | NO   | PRI | NULL    |       |
+| c_name    | varchar(25) | NO   |     | NULL    |       |
+| location  | varchar(15) | NO   |     | NULL    |       |
+| category  | varchar(20) | NO   |     | NULL    |       |
+| unitprice | int         | NO   |     | NULL    |       |
+| quantity  | int         | NO   |     | NULL    |       |
+| sales     | int         | NO   |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+7 rows in set (0.01 sec)
+
+mysql> select c_name,unitprice,sales where unitprice>200 and sales>30;
+ERROR 1054 (42S22): Unknown column 'c_name' in 'field list'
+mysql> select c_name,unitprice,sales from data where unitprice>200 and sales>30;
++-----------------+-----------+-------+
+| c_name          | unitprice | sales |
++-----------------+-----------+-------+
+| Michael Wong    |       300 |   300 |
+| Sophia Patel    |       250 |   500 |
+| Liam Nguyen     |       400 |   400 |
+| Olivia Sato     |       350 |   350 |
+| Emma Hernandez  |       220 |   440 |
+| Jacob Kowalski  |       280 |   560 |
+| Mia Dupuis      |       320 |   320 |
+| Isabella Garcia |       230 |   460 |
+| Daniel Moreno   |       290 |   580 |
++-----------------+-----------+-------+
+9 rows in set (0.00 sec)
+
+mysql>
+mysql> select  location from data where quantity>4;
++---------------+
+| location      |
++---------------+
+| Vancouver     |
+| San Francisco |
++---------------+
+2 rows in set (0.00 sec)
+
+mysql> select location from data where unitprice<80 and quantity>3;
++---------------+
+| location      |
++---------------+
+| Vancouver     |
+| Tokyo         |
+| San Francisco |
+| Mexico City   |
++---------------+
+4 rows in set (0.00 sec)
+
+mysql> select *  from data where c_name like '%s';
++---------+-------------+---------------+-----------+-----------+----------+-------+
+| orderid | c_name      | location      | category  | unitprice | quantity | sales |
++---------+-------------+---------------+-----------+-----------+----------+-------+
+|       3 | Emily Davis | San Francisco | Furniture |       150 |        3 |   450 |
+|      13 | Ava Morales | San Francisco | Clothing  |        55 |        5 |   275 |
+|      15 | Mia Dupuis  | Tokyo         | Furniture |       320 |        1 |   320 |
++---------+-------------+---------------+-----------+-----------+----------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select * from data where c_name like 's%';
++---------+---------------+-------------+-------------+-----------+----------+-------+
+| orderid | c_name        | location    | category    | unitprice | quantity | sales |
++---------+---------------+-------------+-------------+-----------+----------+-------+
+|       1 | Sarah Lee     | Mexico City | Electronics |       150 |        1 |   150 |
+|       5 | Sophia Patel  | Tokyo       | Electronics |       250 |        2 |   500 |
+|      19 | Sophia Nguyen | Vancouver   | Clothing    |        70 |        3 |   210 |
++---------+---------------+-------------+-------------+-----------+----------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select * from data where c_name like "%a";
++---------+-----------------+-----------+-------------+-----------+----------+-------+
+| orderid | c_name          | location  | category    | unitprice | quantity | sales |
++---------+-----------------+-----------+-------------+-----------+----------+-------+
+|      14 | William Tanaka  | Vancouver | Electronics |       190 |        3 |   570 |
+|      17 | Isabella Garcia | Toronto   | Electronics |       230 |        2 |   460 |
++---------+-----------------+-----------+-------------+-----------+----------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select * from data where c_name like "_a%";
++---------+----------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name         | location      | category    | unitprice | quantity | sales |
++---------+----------------+---------------+-------------+-----------+----------+-------+
+|       1 | Sarah Lee      | Mexico City   | Electronics |       150 |        1 |   150 |
+|       4 | David Kim      | Vancouver     | Clothing    |        50 |        5 |   250 |
+|      12 | Jacob Kowalski | Toronto       | Furniture   |       280 |        2 |   560 |
+|      18 | Daniel Moreno  | San Francisco | Furniture   |       290 |        2 |   580 |
++---------+----------------+---------------+-------------+-----------+----------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from data where c_name like "%a";
++---------+-----------------+-----------+-------------+-----------+----------+-------+
+| orderid | c_name          | location  | category    | unitprice | quantity | sales |
++---------+-----------------+-----------+-------------+-----------+----------+-------+
+|      14 | William Tanaka  | Vancouver | Electronics |       190 |        3 |   570 |
+|      17 | Isabella Garcia | Toronto   | Electronics |       230 |        2 |   460 |
++---------+-----------------+-----------+-------------+-----------+----------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select * from data where c_name like "%a%";
++---------+------------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name           | location      | category    | unitprice | quantity | sales |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+|       1 | Sarah Lee        | Mexico City   | Electronics |       150 |        1 |   150 |
+|       2 | Michael Wong     | Toronto       | Furniture   |       300 |        1 |   300 |
+|       3 | Emily Davis      | San Francisco | Furniture   |       150 |        3 |   450 |
+|       4 | David Kim        | Vancouver     | Clothing    |        50 |        5 |   250 |
+|       5 | Sophia Patel     | Tokyo         | Electronics |       250 |        2 |   500 |
+|       6 | Liam Nguyen      | Mexico City   | Furniture   |       400 |        1 |   400 |
+|       7 | Isabella Rossi   | Toronto       | Clothing    |        75 |        3 |   225 |
+|       8 | Ethan Müller     | San Francisco | Electronics |       180 |        2 |   360 |
+|       9 | Olivia Sato      | Vancouver     | Furniture   |       350 |        1 |   350 |
+|      10 | Noah Dupont      | Tokyo         | Clothing    |        60 |        4 |   240 |
+|      11 | Emma Hernandez   | Mexico City   | Electronics |       220 |        2 |   440 |
+|      12 | Jacob Kowalski   | Toronto       | Furniture   |       280 |        2 |   560 |
+|      13 | Ava Morales      | San Francisco | Clothing    |        55 |        5 |   275 |
+|      14 | William Tanaka   | Vancouver     | Electronics |       190 |        3 |   570 |
+|      15 | Mia Dupuis       | Tokyo         | Furniture   |       320 |        1 |   320 |
+|      16 | Alexander Ivanov | Mexico City   | Clothing    |        65 |        4 |   260 |
+|      17 | Isabella Garcia  | Toronto       | Electronics |       230 |        2 |   460 |
+|      18 | Daniel Moreno    | San Francisco | Furniture   |       290 |        2 |   580 |
+|      19 | Sophia Nguyen    | Vancouver     | Clothing    |        70 |        3 |   210 |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+19 rows in set (0.00 sec)
+
+mysql> select c_name,location from data where category="furniture";
++----------------+---------------+
+| c_name         | location      |
++----------------+---------------+
+| Michael Wong   | Toronto       |
+| Emily Davis    | San Francisco |
+| Liam Nguyen    | Mexico City   |
+| Olivia Sato    | Vancouver     |
+| Jacob Kowalski | Toronto       |
+| Mia Dupuis     | Tokyo         |
+| Daniel Moreno  | San Francisco |
++----------------+---------------+
+7 rows in set (0.00 sec)
+
+mysql> select * from data where quantity>1;
++---------+------------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name           | location      | category    | unitprice | quantity | sales |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+|       3 | Emily Davis      | San Francisco | Furniture   |       150 |        3 |   450 |
+|       4 | David Kim        | Vancouver     | Clothing    |        50 |        5 |   250 |
+|       5 | Sophia Patel     | Tokyo         | Electronics |       250 |        2 |   500 |
+|       7 | Isabella Rossi   | Toronto       | Clothing    |        75 |        3 |   225 |
+|       8 | Ethan Müller     | San Francisco | Electronics |       180 |        2 |   360 |
+|      10 | Noah Dupont      | Tokyo         | Clothing    |        60 |        4 |   240 |
+|      11 | Emma Hernandez   | Mexico City   | Electronics |       220 |        2 |   440 |
+|      12 | Jacob Kowalski   | Toronto       | Furniture   |       280 |        2 |   560 |
+|      13 | Ava Morales      | San Francisco | Clothing    |        55 |        5 |   275 |
+|      14 | William Tanaka   | Vancouver     | Electronics |       190 |        3 |   570 |
+|      16 | Alexander Ivanov | Mexico City   | Clothing    |        65 |        4 |   260 |
+|      17 | Isabella Garcia  | Toronto       | Electronics |       230 |        2 |   460 |
+|      18 | Daniel Moreno    | San Francisco | Furniture   |       290 |        2 |   580 |
+|      19 | Sophia Nguyen    | Vancouver     | Clothing    |        70 |        3 |   210 |
+|      20 | John Smith       | Tokyo         | Electronics |       200 |        2 |   400 |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+15 rows in set (0.00 sec)
+
+mysql> select location,category from data where sales >200;
++---------------+-------------+
+| location      | category    |
++---------------+-------------+
+| Toronto       | Furniture   |
+| San Francisco | Furniture   |
+| Vancouver     | Clothing    |
+| Tokyo         | Electronics |
+| Mexico City   | Furniture   |
+| Toronto       | Clothing    |
+| San Francisco | Electronics |
+| Vancouver     | Furniture   |
+| Tokyo         | Clothing    |
+| Mexico City   | Electronics |
+| Toronto       | Furniture   |
+| San Francisco | Clothing    |
+| Vancouver     | Electronics |
+| Tokyo         | Furniture   |
+| Mexico City   | Clothing    |
+| Toronto       | Electronics |
+| San Francisco | Furniture   |
+| Vancouver     | Clothing    |
+| Tokyo         | Electronics |
++---------------+-------------+
+19 rows in set (0.00 sec)
+
+mysql> select * from data where for sales between 200 and 500;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'for sales between 200 and 500' at line 1
+mysql> select * from data where  sales between 200 and 500;
++---------+------------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name           | location      | category    | unitprice | quantity | sales |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+|       2 | Michael Wong     | Toronto       | Furniture   |       300 |        1 |   300 |
+|       3 | Emily Davis      | San Francisco | Furniture   |       150 |        3 |   450 |
+|       4 | David Kim        | Vancouver     | Clothing    |        50 |        5 |   250 |
+|       5 | Sophia Patel     | Tokyo         | Electronics |       250 |        2 |   500 |
+|       6 | Liam Nguyen      | Mexico City   | Furniture   |       400 |        1 |   400 |
+|       7 | Isabella Rossi   | Toronto       | Clothing    |        75 |        3 |   225 |
+|       8 | Ethan Müller     | San Francisco | Electronics |       180 |        2 |   360 |
+|       9 | Olivia Sato      | Vancouver     | Furniture   |       350 |        1 |   350 |
+|      10 | Noah Dupont      | Tokyo         | Clothing    |        60 |        4 |   240 |
+|      11 | Emma Hernandez   | Mexico City   | Electronics |       220 |        2 |   440 |
+|      13 | Ava Morales      | San Francisco | Clothing    |        55 |        5 |   275 |
+|      15 | Mia Dupuis       | Tokyo         | Furniture   |       320 |        1 |   320 |
+|      16 | Alexander Ivanov | Mexico City   | Clothing    |        65 |        4 |   260 |
+|      17 | Isabella Garcia  | Toronto       | Electronics |       230 |        2 |   460 |
+|      19 | Sophia Nguyen    | Vancouver     | Clothing    |        70 |        3 |   210 |
+|      20 | John Smith       | Tokyo         | Electronics |       200 |        2 |   400 |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+16 rows in set (0.00 sec)
+
+mysql> select * from data where quantity betweeen 3 to 5;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'betweeen 3 to 5' at line 1
+mysql> select * from data where quantity between 3 to 5;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to 5' at line 1
+mysql> select * from data where quantity between 3 and 5;
++---------+------------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name           | location      | category    | unitprice | quantity | sales |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+|       3 | Emily Davis      | San Francisco | Furniture   |       150 |        3 |   450 |
+|       4 | David Kim        | Vancouver     | Clothing    |        50 |        5 |   250 |
+|       7 | Isabella Rossi   | Toronto       | Clothing    |        75 |        3 |   225 |
+|      10 | Noah Dupont      | Tokyo         | Clothing    |        60 |        4 |   240 |
+|      13 | Ava Morales      | San Francisco | Clothing    |        55 |        5 |   275 |
+|      14 | William Tanaka   | Vancouver     | Electronics |       190 |        3 |   570 |
+|      16 | Alexander Ivanov | Mexico City   | Clothing    |        65 |        4 |   260 |
+|      19 | Sophia Nguyen    | Vancouver     | Clothing    |        70 |        3 |   210 |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+8 rows in set (0.00 sec)
+
+mysql> select c_name from data where category='furniture' and quantity>1;
++----------------+
+| c_name         |
++----------------+
+| Emily Davis    |
+| Jacob Kowalski |
+| Daniel Moreno  |
++----------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from data where category="electronics" and location="tokyo";
++---------+--------------+----------+-------------+-----------+----------+-------+
+| orderid | c_name       | location | category    | unitprice | quantity | sales |
++---------+--------------+----------+-------------+-----------+----------+-------+
+|       5 | Sophia Patel | Tokyo    | Electronics |       250 |        2 |   500 |
+|      20 | John Smith   | Tokyo    | Electronics |       200 |        2 |   400 |
++---------+--------------+----------+-------------+-----------+----------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select c_name,unitprice,sales from data where unitprice>200 and sales>300;
++-----------------+-----------+-------+
+| c_name          | unitprice | sales |
++-----------------+-----------+-------+
+| Sophia Patel    |       250 |   500 |
+| Liam Nguyen     |       400 |   400 |
+| Olivia Sato     |       350 |   350 |
+| Emma Hernandez  |       220 |   440 |
+| Jacob Kowalski  |       280 |   560 |
+| Mia Dupuis      |       320 |   320 |
+| Isabella Garcia |       230 |   460 |
+| Daniel Moreno   |       290 |   580 |
++-----------------+-----------+-------+
+8 rows in set (0.00 sec)
+
+mysql> select location from data where quantity>4;
++---------------+
+| location      |
++---------------+
+| Vancouver     |
+| San Francisco |
++---------------+
+2 rows in set (0.00 sec)
+
+mysql> select location from data where unitprice>200 and quantity>3;
+Empty set (0.00 sec)
+
+mysql> select location from data where unitprice>200 and quantity>2;
+Empty set (0.00 sec)
+
+mysql> select location from data where unitprice>200 and quantity>1;
++---------------+
+| location      |
++---------------+
+| Tokyo         |
+| Mexico City   |
+| Toronto       |
+| Toronto       |
+| San Francisco |
++---------------+
+5 rows in set (0.00 sec)
+
+mysql>

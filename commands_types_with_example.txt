@@ -1,0 +1,225 @@
+1. Introduction
+Structured Query Language (SQL) is the standard language for interacting with relational databases. SQL commands allow you to create, read, update, and delete (CRUD) data as well as manage database structures, security, and performance.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+SQL commands are broadly classified into categories:
+
+DDL (Data Definition Language): Defines database structure (e.g., CREATE, ALTER, DROP).
+
+DML (Data Manipulation Language): Manages data inside tables (e.g., SELECT, INSERT, UPDATE, DELETE).
+
+DCL (Data Control Language): Controls access and permissions (e.g., GRANT, REVOKE).
+
+TCL (Transaction Control Language): Manages transactions (e.g., COMMIT, ROLLBACK, SAVEPOINT).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2. SQL Command Reference
+Data Definition Language (DDL)
+2.1 CREATE
+Purpose: Creates databases, tables, or other objects.
+Syntax:
+CREATE TABLE table_name (
+    column1 datatype constraint,
+    column2 datatype constraint,
+    ...
+);
+Example:
+
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    salary DECIMAL(10,2),
+    hire_date DATE
+);
+Tip: Always define a PRIMARY KEY for unique identification.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2.2 ALTER
+Purpose: Modifies an existing table (add, delete, or modify columns).
+
+Syntax:
+ALTER TABLE table_name
+ADD column_name datatype;
+
+ALTER TABLE table_name
+MODIFY COLUMN column_name datatype;
+
+ALTER TABLE table_name
+DROP COLUMN column_name;
+
+Example:
+ALTER TABLE employees ADD department VARCHAR(50);
+
+Tip: Use ALTER cautiously — dropping a column permanently removes its data.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2.3 DROP
+Purpose: Deletes a database object permanently.
+
+Syntax:
+DROP TABLE table_name;
+
+Example:
+DROP TABLE employees;
+
+Tip: Use DROP carefully — data cannot be recovered without backup.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2.4 TRUNCATE
+Purpose: Removes all data from a table but keeps the structure.
+
+Syntax:
+TRUNCATE TABLE table_name;
+
+Example:
+TRUNCATE TABLE employees;
+
+Tip: Faster than DELETE (no logging row by row).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 Data Manipulation Language (DML)
+
+2.5 SELECT
+Purpose: Retrieves data from a database.
+
+Syntax:
+SELECT column1, column2
+FROM table_name
+WHERE condition
+ORDER BY column ASC|DESC
+LIMIT number;
+
+Example:
+SELECT name, salary FROM employees WHERE salary > 50000 ORDER BY salary DESC;
+Tip: Use * to select all columns, but specify columns for better performance.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2.6 INSERT
+Purpose: Adds new records to a table.
+
+Syntax:
+INSERT INTO table_name (column1, column2)
+VALUES (value1, value2);
+
+Example:
+INSERT INTO employees (emp_id, name, salary, hire_date)
+VALUES (101, 'Alice', 65000, '2023-06-15');
+Tip: Always specify column names to avoid errors if schema changes.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2.7 UPDATE
+Purpose: Modifies existing records.
+
+Syntax:
+UPDATE table_name
+SET column1 = value1, column2 = value2
+WHERE condition;
+
+Example:
+UPDATE employees SET salary = 70000 WHERE emp_id = 101;
+
+Tip: Always include a WHERE clause to prevent updating all rows accidentally.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2.8 DELETE
+Purpose: Removes records from a table.
+
+Syntax:
+DELETE FROM table_name WHERE condition;
+
+Example:
+DELETE FROM employees WHERE emp_id = 101;
+
+Tip: Omit WHERE and the entire table’s data will be deleted.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+🔹 Data Control Language (DCL)
+2.9 GRANT
+Purpose: Gives privileges to users.
+
+Syntax:
+GRANT privilege ON object TO user;
+
+Example:
+GRANT SELECT, INSERT ON employees TO hr_user;
+Tip: Grant only necessary permissions (Principle of Least Privilege).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2.10 REVOKE
+Purpose: Removes user privileges.
+
+Syntax:
+REVOKE privilege ON object FROM user;
+
+Example:
+REVOKE INSERT ON employees FROM hr_user;
+
+🔹 Transaction Control Language (TCL)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2.11 COMMIT
+Purpose: Saves all changes made in the current transaction.
+
+Syntax:
+COMMIT;
+
+Example:
+UPDATE employees SET salary = 72000 WHERE emp_id = 101;
+COMMIT;
+
+Tip: Use after a successful batch of updates.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2.12 ROLLBACK
+Purpose: Undoes changes since the last COMMIT.
+
+Syntax:
+ROLLBACK;
+
+Example:
+DELETE FROM employees WHERE department = 'Sales';
+ROLLBACK;
+
+Tip: Only works if changes are not yet committed.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+2.13 SAVEPOINT
+Purpose: Sets a point within a transaction to roll back to.
+
+Syntax:
+SAVEPOINT savepoint_name;
+ROLLBACK TO savepoint_name;
+
+Example:
+SAVEPOINT before_update;
+UPDATE employees SET salary = 80000 WHERE emp_id = 102;
+
+ROLLBACK TO before_update;
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+3. Quick Tips for Efficient SQL Work
+
+Use Aliases: Shorten table names → SELECT e.name FROM employees e;
+
+Indexes: Create indexes on frequently searched columns → CREATE INDEX idx_salary ON employees(salary);
+
+*Avoid SELECT : It slows queries; select only needed columns.
+
+Use Joins Instead of Subqueries when possible for better performance.
+
+Test Queries with LIMIT before running on large datasets.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+

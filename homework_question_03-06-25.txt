@@ -1,0 +1,57 @@
+I need total salary for paying each role
+I need maximum salary for each location for age above 25
+I need total salary 
+I need maximum salary
+I need to know avg salary
+I need to find the maximum for da
+I need to find the total salary for each location where age above 30 and salary>150000
+I need minimum salary for each location for role that start with hr
+I need tot sales for each category only for location Tokyo
+I need sales for each each location where quantity >1 and unit price>100
+
+what Is use of group by
+ difference between where and having
+
+1)In SQL, the GROUP BY clause is used to group rows that have the same values in specified columns into summary rows. It's typically used with aggregate functions like COUNT(), SUM(), AVG(), MAX(), MIN() to perform operations on each group of data.
+
+2)In SQL, WHERE and HAVING are both used to filter data, but they are used in different contexts and at different stages of query execution.
+
+🔹 WHERE Clause
+Used to filter rows before grouping or aggregation.
+
+Can be used with SELECT, UPDATE, DELETE statements.
+
+Cannot be used with aggregate functions like SUM(), AVG(), etc.
+
+✅ Example:
+
+sql
+Copy
+Edit
+SELECT *
+FROM employees
+WHERE department = 'Sales';
+This filters the rows before any aggregation happens.
+
+🔹 HAVING Clause
+Used to filter groups after aggregation.
+
+Only works with GROUP BY.
+
+Can be used with aggregate functions.
+
+✅ Example:
+
+sql
+Copy
+Edit
+SELECT department, COUNT(*) AS num_employees
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 10;
+This filters the grouped data after counting employees in each department.
+
+
+
+
+

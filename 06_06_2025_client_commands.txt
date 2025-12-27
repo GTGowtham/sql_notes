@@ -1,0 +1,275 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 21
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database course_details;
+Query OK, 1 row affected (0.14 sec)
+
+mysql> use course_details;
+Database changed
+mysql> CREATE TABLE course (
+    ->     course_id INT PRIMARY KEY,
+    ->     name VARCHAR(50) NOT NULL,
+    ->     trainer VARCHAR(50) NOT NULL
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near ' NOT NULL
+)' at line 4
+mysql> CREATE TABLE course (
+    ->     course_id INT PRIMARY KEY,
+    ->     name VARCHAR(50) NOT NULL,
+    ->     trainer VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.23 sec)
+
+mysql> NSERT INTO course (course_id, name, trainer) VALUES
+    -> (1, 'Computer Science', 'Dr. Smith'),
+    -> (2, 'Mathematics', 'Prof. Johnson'),
+    -> (3, 'Physics', 'Dr. Brown'),
+    -> (4, 'Chemistry', 'Dr. White'),
+    -> (5, 'Biology', 'Prof. Green');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'NSERT INTO course (course_id, name, trainer) VALUES
+(1, 'Computer Science', 'Dr.' at line 1
+mysql> INSERT INTO course (course_id, name, trainer) VALUES
+    -> (1, 'Computer Science', 'Dr. Smith'),
+    -> (2, 'Mathematics', 'Prof. Johnson'),
+    -> (3, 'Physics', 'Dr. Brown'),
+    -> (4, 'Chemistry', 'Dr. White'),
+    -> (5, 'Biology', 'Prof. Green');
+Query OK, 5 rows affected (0.03 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from course;
++-----------+------------------+---------------+
+| course_id | name             | trainer       |
++-----------+------------------+---------------+
+|         1 | Computer Science | Dr. Smith     |
+|         2 | Mathematics      | Prof. Johnson |
+|         3 | Physics          | Dr. Brown     |
+|         4 | Chemistry        | Dr. White     |
+|         5 | Biology          | Prof. Green   |
++-----------+------------------+---------------+
+5 rows in set (0.01 sec)
+
+mysql> CREATE TABLE student (
+    ->     id INT PRIMARY KEY,
+    ->     name VARCHAR(50) NOT NULL,
+    ->     address VARCHAR(100),
+    ->     course_id INT,
+    ->     age INT,
+    ->     fees DECIMAL(10, 2),
+    ->     FOREIGN KEY (course_id) REFERENCES course(course_id)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO student (id, name, address, course_id, age, fees) VALUES
+    -> (1, 'Alice', '123 Maple St.', 1, 20, 1500.00),
+    -> (2, 'Bob', '456 Oak St.', 2, 22, 1200.00),
+    -> (3, 'Charlie', '789 Pine St.', 3, 21, 1300.00),
+    -> (4, 'David', '321 Elm St.', 4, 23, 1400.00),
+    -> (5, 'Eva', '654 Cedar St.', 5, 19, 1100.00),
+    -> (6, 'Frank', '987 Birch St.', 1, 20, 1500.00),
+    -> (7, 'Grace', '135 Maple St.', 2, 22, 1200.00),
+    -> (8, 'Henry', '246 Oak St.', 3, 21, 1300.00),
+    -> (9, 'Irene', '369 Pine St.', 4, 23, 1400.00),
+    -> (10, 'Jack', '147 Elm St.', 5, 19, 1100.00),
+    -> (11, 'Alice', '123 Maple St.', 2, 20, 1500.00),  -- Additional enrollment for Alice
+    -> (12, 'Alice', '123 Maple St.', 3, 20, 1500.00),  -- Additional enrollment for Alice
+    -> (13, 'Bob', '456 Oak St.', 4, 22, 1200.00),      -- Additional enrollment for Bob
+    -> (14, 'Bob', '456 Oak St.', 5, 22, 1200.00),      -- Additional enrollment for Bob
+    -> (15, 'Charlie', '789 Pine St.', 4, 21, 1300.00), -- Additional enrollment for Charlie
+    -> (16, 'Charlie', '789 Pine St.', 5, 21, 1300.00); -- Additional enrollment for Charlie
+Query OK, 16 rows affected (0.01 sec)
+Records: 16  Duplicates: 0  Warnings: 0
+
+mysql> select * from student;
++----+---------+---------------+-----------+------+---------+
+| id | name    | address       | course_id | age  | fees    |
++----+---------+---------------+-----------+------+---------+
+|  1 | Alice   | 123 Maple St. |         1 |   20 | 1500.00 |
+|  2 | Bob     | 456 Oak St.   |         2 |   22 | 1200.00 |
+|  3 | Charlie | 789 Pine St.  |         3 |   21 | 1300.00 |
+|  4 | David   | 321 Elm St.   |         4 |   23 | 1400.00 |
+|  5 | Eva     | 654 Cedar St. |         5 |   19 | 1100.00 |
+|  6 | Frank   | 987 Birch St. |         1 |   20 | 1500.00 |
+|  7 | Grace   | 135 Maple St. |         2 |   22 | 1200.00 |
+|  8 | Henry   | 246 Oak St.   |         3 |   21 | 1300.00 |
+|  9 | Irene   | 369 Pine St.  |         4 |   23 | 1400.00 |
+| 10 | Jack    | 147 Elm St.   |         5 |   19 | 1100.00 |
+| 11 | Alice   | 123 Maple St. |         2 |   20 | 1500.00 |
+| 12 | Alice   | 123 Maple St. |         3 |   20 | 1500.00 |
+| 13 | Bob     | 456 Oak St.   |         4 |   22 | 1200.00 |
+| 14 | Bob     | 456 Oak St.   |         5 |   22 | 1200.00 |
+| 15 | Charlie | 789 Pine St.  |         4 |   21 | 1300.00 |
+| 16 | Charlie | 789 Pine St.  |         5 |   21 | 1300.00 |
++----+---------+---------------+-----------+------+---------+
+16 rows in set (0.00 sec)
+
+mysql> show tables;
++--------------------------+
+| Tables_in_course_details |
++--------------------------+
+| course                   |
+| student                  |
++--------------------------+
+2 rows in set (0.07 sec)
+
+mysql> select student.name, course.trainer from student inner join course on student.courseid=course.courseid;
+ERROR 1054 (42S22): Unknown column 'student.courseid' in 'on clause'
+mysql> select student.name, course.trainer from student inner join course on student.course_id=course.course_id;
++---------+---------------+
+| name    | trainer       |
++---------+---------------+
+| Alice   | Dr. Smith     |
+| Frank   | Dr. Smith     |
+| Bob     | Prof. Johnson |
+| Grace   | Prof. Johnson |
+| Alice   | Prof. Johnson |
+| Charlie | Dr. Brown     |
+| Henry   | Dr. Brown     |
+| Alice   | Dr. Brown     |
+| David   | Dr. White     |
+| Irene   | Dr. White     |
+| Bob     | Dr. White     |
+| Charlie | Dr. White     |
+| Eva     | Prof. Green   |
+| Jack    | Prof. Green   |
+| Bob     | Prof. Green   |
+| Charlie | Prof. Green   |
++---------+---------------+
+16 rows in set (0.00 sec)
+
+mysql> select count(student.name) as student_count_dr_smith from student inner join course on student.course_id=course.course_id where course.trainer=" Dr. Smith";
++------------------------+
+| student_count_dr_smith |
++------------------------+
+|                      0 |
++------------------------+
+1 row in set (0.01 sec)
+
+mysql> select count(*) as student_count_dr_smith from student inner join course on student.course_id=course.course_id where course.trainer=" Dr. Smith";
++------------------------+
+| student_count_dr_smith |
++------------------------+
+|                      0 |
++------------------------+
+1 row in set (0.00 sec)
+
+mysql> select count(student.name) as  from student inner join course on student.course_id=course.course_id wherecourse.trainer=" Dr. Smith";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'from student inner join course on student.course_id=course.course_id where cours' at line 1
+mysql> select count(student.name) from student inner join course on student.course_id=course.course_id where course.trainer=" Dr. Smith";
++---------------------+
+| count(student.name) |
++---------------------+
+|                   0 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select count(student.name) from student inner join course on student.course_id=course.course_id where course.trainer="Dr. Smith";
++---------------------+
+| count(student.name) |
++---------------------+
+|                   2 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) from student inner join course on student.course_id=course.course_id where course.name="Biology";
++----------+
+| count(*) |
++----------+
+|        4 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select course.trainer from student inner join course on student.courseid=course.course.course_id where student.age>21;
+ERROR 1054 (42S22): Unknown column 'student.courseid' in 'on clause'
+mysql> select course.trainer from student inner join course on student.course_id=course.course.course_id where student.age>21;
+ERROR 1054 (42S22): Unknown column 'course.course.course_id' in 'on clause'
+mysql> select course.trainer from student inner join course on student.course_id=course.course_id where student.age>21;
++---------------+
+| trainer       |
++---------------+
+| Prof. Johnson |
+| Prof. Johnson |
+| Dr. White     |
+| Dr. White     |
+| Dr. White     |
+| Prof. Green   |
++---------------+
+6 rows in set (0.00 sec)
+
+mysql> select distinct(course.trainer) from student inner join course on student.course_id=course.course_id where student.age>21;
++---------------+
+| trainer       |
++---------------+
+| Prof. Johnson |
+| Dr. White     |
+| Prof. Green   |
++---------------+
+3 rows in set (0.01 sec)
+
+mysql> select course.trainer,course.name from student inner join course on student.course_id=course.course_id where student.name like "%y";
++-----------+---------+
+| trainer   | name    |
++-----------+---------+
+| Dr. Brown | Physics |
++-----------+---------+
+1 row in set (0.01 sec)
+
+mysql> select course.name,sum(student.fees) from student inner join course on student.course_id=course.course_idgroup by course.name;
++------------------+-------------------+
+| name             | sum(student.fees) |
++------------------+-------------------+
+| Computer Science |           3000.00 |
+| Mathematics      |           3900.00 |
+| Physics          |           4100.00 |
+| Chemistry        |           5300.00 |
+| Biology          |           4700.00 |
++------------------+-------------------+
+5 rows in set (0.00 sec)
+
+mysql> select course.name,sum(student.fees) from studentinner join course on student.course_id=course.course.id having sum(student.fees) desc limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'desc limit 1' at line 1
+mysql> select course.name,sum(student.fees) from studentinner join course on student.course_id=course.course.id having sum(student.fees) desc where limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'desc where limit 1' at line 1
+mysql> select course.name,sum(student.fees) from studentinner join course on student.course_id=course.course.id having sum(student.fees) desc where limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'desc where limit 1' at line 1
+mysql> select course.name,sum(student.fees) from student inner join course on student.course_id=course.course.idhaving sum(student.fees) desc where limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'desc where limit 1' at line 1
+mysql> select course.name,sum(student.fees) from student inner join course on student.course_id=course.course.idhaving sum(student.fees) where limit 1 desc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'where limit 1 desc' at line 1
+mysql> select course.name,sum(student.fees) from student inner join course on student.course_id=course.course.idgroup by course.name where limit 1 desc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'where limit 1 desc' at line 1
+mysql> select course.name,sum(student.fees) from student inner join course on student.course_id=course.course.idgroup by course.name limit 1 desc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL serverversion for the right syntax to use near 'desc' at line 1
+mysql> select course.name,sum(student.fees) from student inner join course on student.course_id=course.course.idgroup by course.name order by sum(student.fees);
+ERROR 1054 (42S22): Unknown column 'course.course.id' in 'on clause'
+mysql> select course.name,sum(student.fees) from student inner join course on student.course_id=course.course_idgroup by course.name order by sum(student.fees) desc;
++------------------+-------------------+
+| name             | sum(student.fees) |
++------------------+-------------------+
+| Chemistry        |           5300.00 |
+| Biology          |           4700.00 |
+| Physics          |           4100.00 |
+| Mathematics      |           3900.00 |
+| Computer Science |           3000.00 |
++------------------+-------------------+
+5 rows in set (0.01 sec)
+
+mysql> select course.name,sum(student.fees) from student inner join course on student.course_id=course.course_idgroup by course.name order by sum(student.fees) desc limit 1;
++-----------+-------------------+
+| name      | sum(student.fees) |
++-----------+-------------------+
+| Chemistry |           5300.00 |
++-----------+-------------------+
+1 row in set (0.00 sec)
+
+mysql> select course.trainer,course.name from student inner join course on student.course_id=course.course_id where student.name like "%y";

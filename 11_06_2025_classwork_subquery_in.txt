@@ -1,0 +1,35 @@
+11_06_2025_classwork_subquery_in
+
+1) find the student who study physics;
+2) find trainer name for David;
+3) i need to find the trainer name for alice
+
+         answers
+1)select name from student where course_id=(select course_id from course where name='physics');
+
+2)select trainer from course where course_id=(select course_id from student  where name="david");
+
+3)select trainer from course where course_id in (select course_id from student where name="alice");
+
+
+                 set-2
+i need to find the product name sold out quantity 3
+i need to find the total sales for smart watch
+i need to find the total sales for laptop
+i need to find the product name,price sold out between
+'2024-01-17' and '2024-01-20' 
+
+              answer-2
+
+select name from products where product_id in (select product_id from sales where quantity=3);
+
+select sum(total) from sales where product_id in(select product_id from products where name="Smartwatch");
+
+
+select sum(total) from sales where product_id in(select product_id from products where name="laptop");
+
+select name,price from products where product_id in (select product_id from sales where sales_date between '2024-01-17' and '2024-01-20');
+
+              
+
+

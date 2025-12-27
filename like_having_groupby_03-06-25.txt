@@ -1,0 +1,252 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 15
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases
+    -> ^C
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| c_details          |
+| code               |
+| employee_details   |
+| information_schema |
+| mysql              |
+| new_database_name  |
+| paras_ads          |
+| performance_schema |
+| sla                |
+| sla2               |
+| sql_tutorials      |
+| student            |
+| sys                |
+| test               |
+| world              |
++--------------------+
+15 rows in set (0.10 sec)
+
+mysql> use c_details;
+Database changed
+mysql> select * from data;
++---------+------------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name           | location      | category    | unitprice | quantity | sales |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+|       1 | Sarah Lee        | Mexico City   | Electronics |       150 |        1 |   150 |
+|       2 | Michael Wong     | Toronto       | Furniture   |       300 |        1 |   300 |
+|       3 | Emily Davis      | San Francisco | Furniture   |       150 |        3 |   450 |
+|       4 | David Kim        | Vancouver     | Clothing    |        50 |        5 |   250 |
+|       5 | Sophia Patel     | Tokyo         | Electronics |       250 |        2 |   500 |
+|       6 | Liam Nguyen      | Mexico City   | Furniture   |       400 |        1 |   400 |
+|       7 | Isabella Rossi   | Toronto       | Clothing    |        75 |        3 |   225 |
+|       8 | Ethan Müller     | San Francisco | Electronics |       180 |        2 |   360 |
+|       9 | Olivia Sato      | Vancouver     | Furniture   |       350 |        1 |   350 |
+|      10 | Noah Dupont      | Tokyo         | Clothing    |        60 |        4 |   240 |
+|      11 | Emma Hernandez   | Mexico City   | Electronics |       220 |        2 |   440 |
+|      12 | Jacob Kowalski   | Toronto       | Furniture   |       280 |        2 |   560 |
+|      13 | Ava Morales      | San Francisco | Clothing    |        55 |        5 |   275 |
+|      14 | William Tanaka   | Vancouver     | Electronics |       190 |        3 |   570 |
+|      15 | Mia Dupuis       | Tokyo         | Furniture   |       320 |        1 |   320 |
+|      16 | Alexander Ivanov | Mexico City   | Clothing    |        65 |        4 |   260 |
+|      17 | Isabella Garcia  | Toronto       | Electronics |       230 |        2 |   460 |
+|      18 | Daniel Moreno    | San Francisco | Furniture   |       290 |        2 |   580 |
+|      19 | Sophia Nguyen    | Vancouver     | Clothing    |        70 |        3 |   210 |
+|      20 | John Smith       | Tokyo         | Electronics |       200 |        2 |   400 |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+20 rows in set (0.02 sec)
+
+mysql> select sum(sales) from data;
++------------+
+| sum(sales) |
++------------+
+|       7300 |
++------------+
+1 row in set (0.01 sec)
+
+mysql> select max(sales) from data;
++------------+
+| max(sales) |
++------------+
+|        580 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select avg(sales) from data;
++------------+
+| avg(sales) |
++------------+
+|   365.0000 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select sum(quantity) from data;
++---------------+
+| sum(quantity) |
++---------------+
+|            49 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select category,sum(sales) from data group by category;
++-------------+------------+
+| category    | sum(sales) |
++-------------+------------+
+| Electronics |       2880 |
+| Furniture   |       2960 |
+| Clothing    |       1460 |
++-------------+------------+
+3 rows in set (0.01 sec)
+
+mysql> select location,min(quantity) from data group by location;
++---------------+---------------+
+| location      | min(quantity) |
++---------------+---------------+
+| Mexico City   |             1 |
+| Toronto       |             1 |
+| San Francisco |             2 |
+| Vancouver     |             1 |
+| Tokyo         |             1 |
++---------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select category,avg(sales) from data group by category;
++-------------+------------+
+| category    | avg(sales) |
++-------------+------------+
+| Electronics |   411.4286 |
+| Furniture   |   422.8571 |
+| Clothing    |   243.3333 |
++-------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select category,sum(sales) from data where quantity>1 group by category;
++-------------+------------+
+| category    | sum(sales) |
++-------------+------------+
+| Furniture   |       1590 |
+| Clothing    |       1460 |
+| Electronics |       2730 |
++-------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select sales,location,min(quantity) from data where sales>300 and group by location;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'group by location' at line 1
+mysql> select sales,location,min(quantity) from data where sales>300  group by location;
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'c_details.data.sales' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select location,min(quantity) from data where sales>300  group by location;
++---------------+---------------+
+| location      | min(quantity) |
++---------------+---------------+
+| San Francisco |             2 |
+| Tokyo         |             1 |
+| Mexico City   |             1 |
+| Vancouver     |             1 |
+| Toronto       |             2 |
++---------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select location,sum(sales) from data where sales between 300 and 500 group by location;
++---------------+------------+
+| location      | sum(sales) |
++---------------+------------+
+| Toronto       |        760 |
+| San Francisco |        810 |
+| Tokyo         |       1220 |
+| Mexico City   |        840 |
+| Vancouver     |        350 |
++---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select location,sum(sales) from data group by location having sum(sales)>200;
++---------------+------------+
+| location      | sum(sales) |
++---------------+------------+
+| Mexico City   |       1250 |
+| Toronto       |       1545 |
+| San Francisco |       1665 |
+| Vancouver     |       1380 |
+| Tokyo         |       1460 |
++---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select category,sum(quantity) from data where unit price>150;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'price>150' at line 1
+mysql> select category,sum(quantity) from data where unitprice>150;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'c_details.data.category'; this is incompatible with sql_mode=only_full_group_by
+mysql> select category,sum(quantity) from data where unitprice>150 group by category;
++-------------+---------------+
+| category    | sum(quantity) |
++-------------+---------------+
+| Furniture   |             8 |
+| Electronics |            13 |
++-------------+---------------+
+2 rows in set (0.00 sec)
+
+mysql> select location,sum(sales) from data where sales>200;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'c_details.data.location'; this is incompatible with sql_mode=only_full_group_by
+mysql> select location,sum(sales) from data where sales>200 group by location;
++---------------+------------+
+| location      | sum(sales) |
++---------------+------------+
+| Toronto       |       1545 |
+| San Francisco |       1665 |
+| Vancouver     |       1380 |
+| Tokyo         |       1460 |
+| Mexico City   |       1100 |
++---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select location,sum(unitprice) from data group by location;
++---------------+----------------+
+| location      | sum(unitprice) |
++---------------+----------------+
+| Mexico City   |            835 |
+| Toronto       |            885 |
+| San Francisco |            675 |
+| Vancouver     |            660 |
+| Tokyo         |            830 |
++---------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> select location,sum(sales) from data where category="furniture";
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'c_details.data.location'; this is incompatible with sql_mode=only_full_group_by
+mysql> select location,sum(sales) from data where category="furniture" groupby location;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'groupby location' at line 1
+mysql> select location,sum(sales) from data where category="furniture" group by location;
++---------------+------------+
+| location      | sum(sales) |
++---------------+------------+
+| Toronto       |        860 |
+| San Francisco |       1030 |
+| Mexico City   |        400 |
+| Vancouver     |        350 |
+| Tokyo         |        320 |
++---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select category,sum(quantity) from data where unitprice>150,having sum(quantity)>10 ,group bylocation;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',having sum(quantity)>10 ,group by location' at line 1
+mysql> select category,sum(quantity) from data where unitprice>150 and having sum(quantity)>10 ,group by location;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'having sum(quantity)>10 ,group by location' atline 1
+mysql> select category,sum(quantity) from data where unitprice>150 and having sum(quantity)>10 ,group by location,category;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'having sum(quantity)>10 ,group by location,category' at line 1
+mysql> select category,sum(quantity) from data where unitprice>150 ,group by category having sum(quantity)>10;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',group by category having sum(quantity)>10' atline 1
+mysql> select category,sum(quantity) from data where unitprice>150 group by category having sum(quantity)>10;
++-------------+---------------+
+| category    | sum(quantity) |
++-------------+---------------+
+| Electronics |            13 |
++-------------+---------------+
+1 row in set (0.00 sec)
+
+mysql>

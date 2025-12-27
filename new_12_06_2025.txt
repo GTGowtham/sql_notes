@@ -1,0 +1,155 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 26
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use c_details;
+Database changed
+mysql> select * from data;
++---------+------------------+---------------+-------------+-----------+----------+-------+
+| orderid | c_name           | location      | category    | unitprice | quantity | sales |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+|       1 | Sarah Lee        | Mexico City   | Electronics |       150 |        1 |   150 |
+|       2 | Michael Wong     | Toronto       | Furniture   |       300 |        1 |   300 |
+|       3 | Emily Davis      | San Francisco | Furniture   |       150 |        3 |   450 |
+|       4 | David Kim        | Vancouver     | Clothing    |        50 |        5 |   250 |
+|       5 | Sophia Patel     | Tokyo         | Electronics |       250 |        2 |   500 |
+|       6 | Liam Nguyen      | Mexico City   | Furniture   |       400 |        1 |   400 |
+|       7 | Isabella Rossi   | Toronto       | Clothing    |        75 |        3 |   225 |
+|       8 | Ethan Müller     | San Francisco | Electronics |       180 |        2 |   360 |
+|       9 | Olivia Sato      | Vancouver     | Furniture   |       350 |        1 |   350 |
+|      10 | Noah Dupont      | Tokyo         | Clothing    |        60 |        4 |   240 |
+|      11 | Emma Hernandez   | Mexico City   | Electronics |       220 |        2 |   440 |
+|      12 | Jacob Kowalski   | Toronto       | Furniture   |       280 |        2 |   560 |
+|      13 | Ava Morales      | San Francisco | Clothing    |        55 |        5 |   275 |
+|      14 | William Tanaka   | Vancouver     | Electronics |       190 |        3 |   570 |
+|      15 | Mia Dupuis       | Tokyo         | Furniture   |       320 |        1 |   320 |
+|      16 | Alexander Ivanov | Mexico City   | Clothing    |        65 |        4 |   260 |
+|      17 | Isabella Garcia  | Toronto       | Electronics |       230 |        2 |   460 |
+|      18 | Daniel Moreno    | San Francisco | Furniture   |       290 |        2 |   580 |
+|      19 | Sophia Nguyen    | Vancouver     | Clothing    |        70 |        3 |   210 |
+|      20 | John Smith       | Tokyo         | Electronics |       200 |        2 |   400 |
++---------+------------------+---------------+-------------+-----------+----------+-------+
+20 rows in set (0.00 sec)
+
+mysql> create view new as (select c_name,quantity,sales);
+ERROR 1054 (42S22): Unknown column 'c_name' in 'field list'
+mysql> create view new as (select c_name,quantity,sales from data);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> select * from new;
++------------------+----------+-------+
+| c_name           | quantity | sales |
++------------------+----------+-------+
+| Sarah Lee        |        1 |   150 |
+| Michael Wong     |        1 |   300 |
+| Emily Davis      |        3 |   450 |
+| David Kim        |        5 |   250 |
+| Sophia Patel     |        2 |   500 |
+| Liam Nguyen      |        1 |   400 |
+| Isabella Rossi   |        3 |   225 |
+| Ethan Müller     |        2 |   360 |
+| Olivia Sato      |        1 |   350 |
+| Noah Dupont      |        4 |   240 |
+| Emma Hernandez   |        2 |   440 |
+| Jacob Kowalski   |        2 |   560 |
+| Ava Morales      |        5 |   275 |
+| William Tanaka   |        3 |   570 |
+| Mia Dupuis       |        1 |   320 |
+| Alexander Ivanov |        4 |   260 |
+| Isabella Garcia  |        2 |   460 |
+| Daniel Moreno    |        2 |   580 |
+| Sophia Nguyen    |        3 |   210 |
+| John Smith       |        2 |   400 |
++------------------+----------+-------+
+20 rows in set (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| c_details          |
+| code               |
+| course_details     |
+| customer_details2  |
+| emp3               |
+| employee_details   |
+| information_schema |
+| mysql              |
+| new_database_name  |
+| null_values        |
+| paras_ads          |
+| performance_schema |
+| sla                |
+| sla2               |
+| sql_tutorials      |
+| student            |
+| sys                |
+| test               |
+| world              |
++--------------------+
+19 rows in set (0.00 sec)
+
+mysql> show tables;
++---------------------+
+| Tables_in_c_details |
++---------------------+
+| data                |
+| new                 |
++---------------------+
+2 rows in set (0.02 sec)
+
+mysql> select * from course_details;
+ERROR 1146 (42S02): Table 'c_details.course_details' doesn't exist
+mysql> use course_details;
+Database changed
+mysql> show tables;
++--------------------------+
+| Tables_in_course_details |
++--------------------------+
+| course                   |
+| student                  |
++--------------------------+
+2 rows in set (0.00 sec)
+
+mysql> create view new(select c.trainer,s.name,s.fee from course c inner join students s ons.course_id=c.course_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near 'select c.trainer,s.name,s.fee from course c inner join students s on s.course_id' at line 1
+mysql> create view new as (select c.trainer,s.name,s.fee from course c inner join students s on s.course_id=c.course_id);
+ERROR 1146 (42S02): Table 'course_details.students' doesn't exist
+mysql> create view new as (select c.trainer,s.name,s.fee from course c inner join student son s.course_id=c.course_id);
+ERROR 1054 (42S22): Unknown column 's.fee' in 'field list'
+mysql> create view new as (select c.trainer,s.name,s.fees from course c inner join student s on s.course_id=c.course_id);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select * from new;
++---------------+---------+---------+
+| trainer       | name    | fees    |
++---------------+---------+---------+
+| Dr. Smith     | Alice   | 1500.00 |
+| Dr. Smith     | Frank   | 1500.00 |
+| Prof. Johnson | Bob     | 1200.00 |
+| Prof. Johnson | Grace   | 1200.00 |
+| Prof. Johnson | Alice   | 1500.00 |
+| Dr. Brown     | Charlie | 1300.00 |
+| Dr. Brown     | Henry   | 1300.00 |
+| Dr. Brown     | Alice   | 1500.00 |
+| Dr. White     | David   | 1400.00 |
+| Dr. White     | Irene   | 1400.00 |
+| Dr. White     | Bob     | 1200.00 |
+| Dr. White     | Charlie | 1300.00 |
+| Prof. Green   | Eva     | 1100.00 |
+| Prof. Green   | Jack    | 1100.00 |
+| Prof. Green   | Bob     | 1200.00 |
+| Prof. Green   | Charlie | 1300.00 |
++---------------+---------+---------+
+16 rows in set (0.01 sec)
+
+mysql>

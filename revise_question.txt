@@ -1,0 +1,86 @@
+Sample Data for Employees
+employee_id	name	joining_date	age	role	                           location	                        salary
+1	 John Smith	2020-01-15	30	Software Engineer	  New York	  80000.00
+2	Jane Doe 	                       2019-03-22	 28	HR Manager	 Los Angeles	   75000.00
+3	Alice Johnson	2021-06-10	35	Data Analyst	 Chicago	                           70000.00
+4	Bob Brown	2022-02-05	40	Project Manager	 Houston	                         90000.00
+5	Charlie White	2023-05-30	26	Intern	                          Miami	                           30000.00
+6	David Wilson	2021-08-12	32	Software Engineer	Seattle	                         82000.00
+7	Emily Davis	2020-11-20	29	HR Assistant	San Francisco	   60000.00
+8	Frank Miller	2019-07-15	38	Data Scientist	Boston	                          95000.00
+9	Grace Lee	                        2022-03-18	 31	Project Coordinator 	  Denver	                            72000.00
+10	Henry Garcia	2023-01-25	27	Intern	                         Austin	                            35000.00
+11	Isabella Martinez	2021-04-30	34	Software Engineer	New York	                           81000.00
+12	Jack Thompson	2020-09-10	36	HR Manager	Los Angeles	     77000.00
+13	Karen Robinson	2021-12-05	29	Data Analyst	Chicago	                            71000.00
+14	Liam Anderson	2022-05-15	41	Project Manager	Houston	                            92000.00
+15	Mia Clark	                       2023-03-20	 25	 Intern	                        Miami	                              32000.00
+
+table 2 
+department_id	department_name	             employee_id
+1	                                       IT	                                          1
+1	                                       IT	                                          6
+1	                                        IT    	                   11
+2	                                      HR	                                          2
+2	                                      HR   	                    7
+2	                                     HR	                                          12
+3	                                  Data Science	                    3
+3	                                  Data Science	                    8
+3	                                  Data Science	                    13
+4	                               Project Management	4
+4	                           Project Management	9
+4	                              Project Management	14
+5	                                   Interns	                         5
+5	                                      Interns	                      10
+5	                                Interns	                     15
+
+
+
+
+TASKS
+1.total salary for spending for data analyst?
+2.i need the count of the employee who are working  above 30?
+3.i need the data of the employee who currently joined in this company?
+4.i need the data of the employee who joined in the company will starting?
+5. i need the data of the employee who are working in data science with department name?
+6.find the employee namw who is getting salary above the average salary of the company(no joins)?
+7.list of all employees who with department id and name who is currently in this company?
+8.max salary for each department ?
+9.min salary for each department?
+10.details of employee who is working in project_management with department name?
+11.Write a SQL query to list all departments and their employees, including departments that have no employees using a RIGHT JOIN
+12.How can you find the average salary of employees in each department?
+13.What happens if you try to join two tables without a common column?
+15.find the third highest salary we pay?(limit and rank)
+16.rank according to the department ?
+17.find the highest salary getter for each department(use all the method you know)
+18.which interns receive highest salary?
+19.Writes a SQL query to find the names of employees who work in the same department with "John Smith". (s/j)
+20.Write a SQL query to list all employees who have a salary greater than the salary of "Jane Doe".(s/j)
+21.Write a SQL query to find the names of departments that have more than two employees .(s/j)
+22.from which location my employees are staying a lot?
+23.Write a SQL query to find the names of employees who have the same role as the employee named "Alice Johnson".(S)    
+
+
+
+
+
+
+
+
+
+1    =10
+2    =20
+3     =30
+4     =40
+5===50
+select salary from employees where salary<(select max(salary) from employees)
+
+execution
+select id from  employees where salary<50
+1
+2
+3
+4
+
+select max(salary) from employees where salary<(select max(salary) from employees)

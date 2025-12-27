@@ -1,0 +1,122 @@
+05-06-2025_note_classwork
+
+
+SQL Denormalization
+Denormalization, on the other hand, is the process of combining tables to reduce the complexity of database queries
+
+sql normalization:
+Normalization, in this context, is the process of organizing data within a database (relational database) to eliminate data anomalies, such as redundancy.
+
+when new data in next upcoming years values are change
+
+for example pen price increase over years if update values it affect the whole pen price database in 2022 pen sold as 20 in 2025 it sold 30 price update if we update whole price will change 30
+
+sales table:
+
+id   quantity  sales
+1       2       200 
+2       2       300
+
+customer table:
+
+c_id   c_name     c_phone
+101    a           987
+102    b           890
+
+
+product table 
+
+p_id   p_name    price    
+1      pen        100
+2      pencil     50
+
+primary key:id,c_id,p_id for individual tables
+
+foreign key: connectivity of tables
+ we add c_id and p_id in the sales table
+
+after modify (foreign key):
+
+id   quantity  sales  c_id  p_id
+1       2       200   101     1
+2       2       300   102     2
+
+
+
+
+
+2nf must be in 1nf
+
+all non key attributes must be fully dependent
+on candidate key that us if a non key column is partially dependent on candidate key split them into separate tables
+
+candidate key:
+set of columns which uniquely identify the columns
+what are the column i can identify unique data or records
+
+
+non-key columns:
+columns which are not part of candidate key or primary key
+
+partially dependent:
+if a non key column depends only on one candidate KEY  it is called as partial dependency
+
+
+types of join:
+1)(INNER) JOIN: Returns records that have matching values in both tables
+
+2)LEFT (OUTER) JOIN: Returns all records from the left table, and the matched records from the right table
+
+3)RIGHT (OUTER) JOIN: Returns all records from the right table, and the matched records from the left table
+
+4)FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table
+
+example join:
+
+course 
+
+course id     trainer    location
+   1             a        Chennai
+   2             b        Madurai
+   3             c        Coimbatore
+
+student
+
+s_id          course_id   s_name
+101               1        alex
+102               2        akash
+103               18       Mukesh
+
+
+need location,student name
+
+select course.location,student.s_name from student inner join course on student.courseid=course.courseid
+
+
+inner join
+courseid       trainer     s_name
+   1              a         alex
+   2              b         akash
+
+outer join
+
+courseid        trainer     s_name
+  1               a         alex
+  2               b         akash
+  3               c         null
+  4               null      Mukesh
+
+left join
+
+courseid        trainer     s_name
+  1               a         alex
+  2               b         akash
+  3               c         null
+
+right join
+
+courseid        trainer     s_name
+  1               a         alex
+  2               b         akash
+  4               null      Mukesh
+

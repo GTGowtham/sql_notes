@@ -1,0 +1,183 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 17
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database code
+    -> ^C
+mysql> create database code;
+Query OK, 1 row affected (0.07 sec)
+
+mysql> use code;
+Database changed
+mysql> create table emp(name char(10) not null,age int check(age>18),salary not null);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'not null)' at line 1
+mysql> create table emp(name char(10) not null,age int check(age>18),salary int not null);
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> insert into emp values("alex",23,4500),("akash",25,3000);
+Query OK, 2 rows affected (0.02 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp;
++-------+------+--------+
+| name  | age  | salary |
++-------+------+--------+
+| alex  |   23 |   4500 |
+| akash |   25 |   3000 |
++-------+------+--------+
+2 rows in set (0.01 sec)
+
+mysql> select name from emp;
++-------+
+| name  |
++-------+
+| alex  |
+| akash |
++-------+
+2 rows in set (0.00 sec)
+
+mysql> select age  from emp;
++------+
+| age  |
++------+
+|   23 |
+|   25 |
++------+
+2 rows in set (0.00 sec)
+
+mysql> select salary from emp;
++--------+
+| salary |
++--------+
+|   4500 |
+|   3000 |
++--------+
+2 rows in set (0.00 sec)
+
+mysql> alter table emp rename column name to f_name
+    -> ^C
+mysql> alter table emp rename column name to f_name;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp;
++--------+------+--------+
+| f_name | age  | salary |
++--------+------+--------+
+| alex   |   23 |   4500 |
+| akash  |   25 |   3000 |
++--------+------+--------+
+2 rows in set (0.00 sec)
+
+mysql> alter table emp modify column f_name char(20);
+Query OK, 2 rows affected (0.07 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> desc emp;
++--------+----------+------+-----+---------+-------+
+| Field  | Type     | Null | Key | Default | Extra |
++--------+----------+------+-----+---------+-------+
+| f_name | char(20) | YES  |     | NULL    |       |
+| age    | int      | YES  |     | NULL    |       |
+| salary | int      | NO   |     | NULL    |       |
++--------+----------+------+-----+---------+-------+
+3 rows in set (0.03 sec)
+
+mysql> alter table emp rename to emp1;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select * from emp1;
++--------+------+--------+
+| f_name | age  | salary |
++--------+------+--------+
+| alex   |   23 |   4500 |
+| akash  |   25 |   3000 |
++--------+------+--------+
+2 rows in set (0.01 sec)
+
+mysql> update emp1 set age=30 where f_name="alex";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from emp1;
++--------+------+--------+
+| f_name | age  | salary |
++--------+------+--------+
+| alex   |   30 |   4500 |
+| akash  |   25 |   3000 |
++--------+------+--------+
+2 rows in set (0.00 sec)
+
+mysql> alter table emp rename column salary to fees
+    -> ^C
+mysql> alter table emp rename column salary to fees;
+ERROR 1146 (42S02): Table 'code.emp' doesn't exist
+mysql> alter table emp1 rename column salary to fees;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp1;
++--------+------+------+
+| f_name | age  | fees |
++--------+------+------+
+| alex   |   30 | 4500 |
+| akash  |   25 | 3000 |
++--------+------+------+
+2 rows in set (0.00 sec)
+
+mysql> update emp1 set fees=4000 where age=25;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from emp1
+    -> ^C
+mysql> select * from emp1;
++--------+------+------+
+| f_name | age  | fees |
++--------+------+------+
+| alex   |   30 | 4500 |
+| akash  |   25 | 4000 |
++--------+------+------+
+2 rows in set (0.07 sec)
+
+mysql> show tables:
+    -> ^Z^C
+mysql> show tables;
++----------------+
+| Tables_in_code |
++----------------+
+| emp1           |
++----------------+
+1 row in set (0.04 sec)
+
+mysql> delete from emp1 where f_name="akash";
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from emp1;
++--------+------+------+
+| f_name | age  | fees |
++--------+------+------+
+| alex   |   30 | 4500 |
++--------+------+------+
+1 row in set (0.00 sec)
+
+mysql> insert into emp1 values("Gowtham",23,6000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from emp1;
++---------+------+------+
+| f_name  | age  | fees |
++---------+------+------+
+| alex    |   30 | 4500 |
+| Gowtham |   23 | 6000 |
++---------+------+------+
+2 rows in set (0.00 sec)

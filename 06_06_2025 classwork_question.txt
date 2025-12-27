@@ -1,0 +1,20 @@
+06_06_2025 classwork_question
+
+I need to   know how many student study biology
+I need to find the trainer to teach age above 21
+I need to find trainer and course for the students name ends with y
+I need find the total fees collect for each course
+I need to know highest fees collected course
+
+ 
+               answer
+1)select count(*) from student inner join course on student.course_id=course.course_id where course.name="Biology";
+
+2)select distinct(course.trainer) from student inner join course on student.course_id=course.course_id where student.age>21;
+
+3)select course.trainer,course.name from student inner join course on student.course_id=course.course_id where student.name like "%y";
+
+4)select course.name,sum(student.fees) from student inner join course on student.course_id=course.course_id group by course.name;
+
+5)select course.name,sum(student.fees) from student inner join course on student.course_id=course.course_id group by course.name order by sum(student.fees) desc limit 1;
+

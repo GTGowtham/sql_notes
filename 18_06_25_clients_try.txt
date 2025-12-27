@@ -1,0 +1,500 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database three_tables;
+Query OK, 1 row affected (0.12 sec)
+
+mysql> use three_tables;
+Database changed
+mysql> create table first(name char(10) not null,age int not null,salary int);
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> insert into first values("Selva",26,23000),("Thowfeek",23,20000),("Janaki",24,24000);
+Query OK, 3 rows affected (0.03 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> create table second(name char(10) not null,age int not null,salary int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into Second values("Haroon",24,16000),("Vidhya",22,15000),("Selva",26,23000),("Baskar",28,45000);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> create table three(name char(10) not null,age int not null,salary int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into Three values('Mani',22,17000),('Lavanya',23,18000),('Nitheesh',24,19000);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> show tables;
++------------------------+
+| Tables_in_three_tables |
++------------------------+
+| first                  |
+| second                 |
+| three                  |
++------------------------+
+3 rows in set (0.04 sec)
+
+mysql> select * from first;
++----------+-----+--------+
+| name     | age | salary |
++----------+-----+--------+
+| Selva    |  26 |  23000 |
+| Thowfeek |  23 |  20000 |
+| Janaki   |  24 |  24000 |
++----------+-----+--------+
+3 rows in set (0.00 sec)
+
+mysql> select * from second;
++--------+-----+--------+
+| name   | age | salary |
++--------+-----+--------+
+| Haroon |  24 |  16000 |
+| Vidhya |  22 |  15000 |
+| Selva  |  26 |  23000 |
+| Baskar |  28 |  45000 |
++--------+-----+--------+
+4 rows in set (0.00 sec)
+
+mysql> select * from third;
+ERROR 1146 (42S02): Table 'three_tables.third' doesn't exist
+mysql> select * from three;
++----------+-----+--------+
+| name     | age | salary |
++----------+-----+--------+
+| Mani     |  22 |  17000 |
+| Lavanya  |  23 |  18000 |
+| Nitheesh |  24 |  19000 |
++----------+-----+--------+
+3 rows in set (0.00 sec)
+
+mysql> select name,salary+5000 from first union select name,salary
+    ->
+    ->
+    ->
+    -> ^C
+mysql> select name,salary+5000 from first union select name,salary+5000 from second;
++----------+-------------+
+| name     | salary+5000 |
++----------+-------------+
+| Selva    |       28000 |
+| Thowfeek |       25000 |
+| Janaki   |       29000 |
+| Haroon   |       21000 |
+| Vidhya   |       20000 |
+| Baskar   |       50000 |
++----------+-------------+
+6 rows in set (0.01 sec)
+
+mysql> select name,salary+5000 from first union all select name,salary+5000 from second;
++----------+-------------+
+| name     | salary+5000 |
++----------+-------------+
+| Selva    |       28000 |
+| Thowfeek |       25000 |
+| Janaki   |       29000 |
+| Haroon   |       21000 |
+| Vidhya   |       20000 |
+| Selva    |       28000 |
+| Baskar   |       50000 |
++----------+-------------+
+7 rows in set (0.00 sec)
+
+mysql> select name,salary+5000 from first intersect select name,salary+5000 from second;
++-------+-------------+
+| name  | salary+5000 |
++-------+-------------+
+| Selva |       28000 |
++-------+-------------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary+5000 from first except select name,salary+5000 from second;
++----------+-------------+
+| name     | salary+5000 |
++----------+-------------+
+| Thowfeek |       25000 |
+| Janaki   |       29000 |
++----------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> select name,salary+5000 from first union select name,salary+5000 from second union select name,salary+5000 from three;
++----------+-------------+
+| name     | salary+5000 |
++----------+-------------+
+| Selva    |       28000 |
+| Thowfeek |       25000 |
+| Janaki   |       29000 |
+| Haroon   |       21000 |
+| Vidhya   |       20000 |
+| Baskar   |       50000 |
+| Mani     |       22000 |
+| Lavanya  |       23000 |
+| Nitheesh |       24000 |
++----------+-------------+
+9 rows in set (0.00 sec)
+
+mysql> use emp_task;
+Database changed
+mysql> show tables;
++--------------------+
+| Tables_in_emp_task |
++--------------------+
+| departments        |
+| employees          |
++--------------------+
+2 rows in set (0.00 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| c_details          |
+| code               |
+| course_details     |
+| customer_details2  |
+| emp3               |
+| emp_task           |
+| employee_details   |
+| information_schema |
+| mysql              |
+| new_database_name  |
+| null_values        |
+| paras_ads          |
+| performance_schema |
+| sla                |
+| sla2               |
+| sql_tutorials      |
+| student            |
+| sys                |
+| test               |
+| three_tables       |
+| trig               |
+| world              |
++--------------------+
+22 rows in set (0.01 sec)
+
+mysql> use emp3;
+Database changed
+mysql> show tables;
++----------------+
+| Tables_in_emp3 |
++----------------+
+| employees3     |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employees3;
++------------+---------------+------------+----------+
+| EmployeeID | Name          | Department | Salary   |
++------------+---------------+------------+----------+
+|          1 | Alice Johnson | HR         | 60000.00 |
+|          2 | Bob Smith     | HR         | 70000.00 |
+|          3 | Charlie Brown | IT         | 80000.00 |
+|          4 | David Wilson  | IT         | 90000.00 |
+|          5 | Eva Green     | Sales      | 50000.00 |
+|          6 | Frank White   | Sales      | 50000.00 |
+|          7 | Grace Black   | IT         | 80000.00 |
++------------+---------------+------------+----------+
+7 rows in set (0.01 sec)
+
+mysql> select name,salary,rank() over (order by salary desc) as  ranked from employees3 limit 1 offset 1;
++---------------+----------+--------+
+| name          | salary   | ranked |
++---------------+----------+--------+
+| Charlie Brown | 80000.00 |      2 |
++---------------+----------+--------+
+1 row in set (0.01 sec)
+
+mysql> select * from employees order by salary desc limit 1 offset 2;
+ERROR 1146 (42S02): Table 'emp3.employees' doesn't exist
+mysql> select * from employees3 order by salary desc limit 1 offset 2;
++------------+-------------+------------+----------+
+| EmployeeID | Name        | Department | Salary   |
++------------+-------------+------------+----------+
+|          7 | Grace Black | IT         | 80000.00 |
++------------+-------------+------------+----------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary,rank() over (order by salary desc) as ranked from employees3;
++---------------+----------+--------+
+| name          | salary   | ranked |
++---------------+----------+--------+
+| David Wilson  | 90000.00 |      1 |
+| Charlie Brown | 80000.00 |      2 |
+| Grace Black   | 80000.00 |      2 |
+| Bob Smith     | 70000.00 |      4 |
+| Alice Johnson | 60000.00 |      5 |
+| Eva Green     | 50000.00 |      6 |
+| Frank White   | 50000.00 |      6 |
++---------------+----------+--------+
+7 rows in set (0.00 sec)
+
+mysql> with new as(select name,salary,rank() over (order by salary desc) as ranked from employees3)
+    -> select * from new where ranked=2;
++---------------+----------+--------+
+| name          | salary   | ranked |
++---------------+----------+--------+
+| Charlie Brown | 80000.00 |      2 |
+| Grace Black   | 80000.00 |      2 |
++---------------+----------+--------+
+2 rows in set (0.01 sec)
+
+mysql> with new as(select name,salary,rank() over (order by salary desc) as ranked from employees3)
+    -> select * from new where ranked=5;
++---------------+----------+--------+
+| name          | salary   | ranked |
++---------------+----------+--------+
+| Alice Johnson | 60000.00 |      5 |
++---------------+----------+--------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary order by salary desc limit 1 offset 4;
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> select name,salary from employees3 order by salary desc limit 1 offset 4;
++---------------+----------+
+| name          | salary   |
++---------------+----------+
+| Alice Johnson | 60000.00 |
++---------------+----------+
+1 row in set (0.00 sec)
+
+mysql> with new as (select name,salary, rank() over(order by sales desc) as ranked from employees3)
+    -> select * from employees where ranked=6;
+ERROR 1146 (42S02): Table 'emp3.employees' doesn't exist
+mysql> select * from new where ranked=6;
+ERROR 1146 (42S02): Table 'emp3.new' doesn't exist
+mysql> with new as (select name,salary, rank() over(order by sales desc) as ranked from employees3)
+    -> select * from new where ranked=6;
+ERROR 1054 (42S22): Unknown column 'sales' in 'window order by'
+mysql> with new as (select name,salary, rank() over(order by salary desc) as ranked from employees3)
+    -> select * from new where ranked=6;
++-------------+----------+--------+
+| name        | salary   | ranked |
++-------------+----------+--------+
+| Eva Green   | 50000.00 |      6 |
+| Frank White | 50000.00 |      6 |
++-------------+----------+--------+
+2 rows in set (0.00 sec)
+
+mysql> with new as(select name,salary, rank() over(order by sales desc) as ranked from employees3)
+    -> select * from new where ranked=3;
+ERROR 1054 (42S22): Unknown column 'sales' in 'window order by'
+mysql> with new as (select name,salary,rank() over(order by sales desc) as ranked from employees3)
+    -> select * from new where ranked=3;
+ERROR 1054 (42S22): Unknown column 'sales' in 'window order by'
+mysql> with new as(select name,salary, rank() over(order by salary desc) as ranked from employees3)
+    -> select * from new where ranked=3;
+Empty set (0.00 sec)
+
+mysql> with new as(select name,salary, rank() over(order by salary desc) as ranked from employees3)
+    -> select * from new where ranked=5;
++---------------+----------+--------+
+| name          | salary   | ranked |
++---------------+----------+--------+
+| Alice Johnson | 60000.00 |      5 |
++---------------+----------+--------+
+1 row in set (0.00 sec)
+
+mysql> use emp_task;
+Database changed
+mysql> select * from employees;
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+| employee_id | name              | joining_date | age  | role                | location  | salary   |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+|           1 | John Smith        | 2020-01-15   |   30 | Software Engineer   | New York  | 80000.00 |
+|           2 | Jane Doe          | 2019-03-22   |   28 | HR Manager          | Los Angeles  | 75000.00 |
+|           3 | Alice Johnson     | 2021-06-10   |   35 | Data Analyst        | Chicago  | 70000.00 |
+|           4 | Bob Brown         | 2022-02-05   |   40 | Project Manager     | Houston  | 90000.00 |
+|           5 | Charlie White     | 2023-05-30   |   26 | Intern              | Miami  | 30000.00 |
+|           6 | David Wilson      | 2021-08-12   |   32 | Software Engineer   | Seattle  | 82000.00 |
+|           7 | Emily Davis       | 2020-11-20   |   29 | HR Assistant        | San Francisco | 60000.00 |
+|           8 | Frank Miller      | 2019-07-15   |   38 | Data Scientist      | Boston  | 95000.00 |
+|           9 | Grace Lee         | 2022-03-18   |   31 | Project Coordinator | Denver  | 72000.00 |
+|          10 | Henry Garcia      | 2023-01-25   |   27 | Intern              | Austin  | 35000.00 |
+|          11 | Isabella Martinez | 2021-04-30   |   34 | Software Engineer   | New York  | 81000.00 |
+|          12 | Jack Thompson     | 2020-09-10   |   36 | HR Manager          | Los Angeles  | 77000.00 |
+|          13 | Karen Robinson    | 2021-12-05   |   29 | Data Analyst        | Chicago  | 71000.00 |
+|          14 | Liam Anderson     | 2022-05-15   |   41 | Project Manager     | Houston  | 92000.00 |
+|          15 | Mia Clark         | 2023-03-20   |   25 | Intern              | Miami  | 32000.00 |
++-------------+-------------------+--------------+------+---------------------+---------------+----------+
+15 rows in set (0.00 sec)
+
+mysql> select * from departments;
++---------------+--------------------+-------------+
+| department_id | department_name    | employee_id |
++---------------+--------------------+-------------+
+|             1 | IT                 |           1 |
+|             1 | IT                 |           6 |
+|             1 | IT                 |          11 |
+|             2 | HR                 |           2 |
+|             2 | HR                 |           7 |
+|             2 | HR                 |          12 |
+|             3 | Data Science       |           3 |
+|             3 | Data Science       |           8 |
+|             3 | Data Science       |          13 |
+|             4 | Project Management |           4 |
+|             4 | Project Management |           9 |
+|             4 | Project Management |          14 |
+|             5 | Interns            |           5 |
+|             5 | Interns            |          10 |
+|             5 | Interns            |          15 |
++---------------+--------------------+-------------+
+15 rows in set (0.00 sec)
+
+mysql> with new as (select d.department_name,e.name,e.salary,rank() over(group by d.department_name order by salary desc) from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> ^C
+mysql> with new as (select d.department_name,e.name,e.salary,rank() over(group by d.department_name order by salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new where ranked=1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near 'group by d.department_name order by salary desc) as ranked from employees e inne' at line 1
+mysql> with new as (select d.department_name,e.name,e.salary,rank() over(group by d.department_name order by salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> ^C
+mysql> with new as (select d.department_name,e.name,e.salary,rank() over(partition by groupby d.department_name order by salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new where ranked=1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near 'group by d.department_name order by salary desc) as ranked from employees e inne' at line 1
+mysql> with new as (select d.department_name,e.name,e.salary,rank() over(partition by d.department_name order by salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new where ranked=1;
++--------------------+---------------+----------+--------+
+| department_name    | name          | salary   | ranked |
++--------------------+---------------+----------+--------+
+| Data Science       | Frank Miller  | 95000.00 |      1 |
+| HR                 | Jack Thompson | 77000.00 |      1 |
+| Interns            | Henry Garcia  | 35000.00 |      1 |
+| IT                 | David Wilson  | 82000.00 |      1 |
+| Project Management | Liam Anderson | 92000.00 |      1 |
++--------------------+---------------+----------+--------+
+5 rows in set (0.02 sec)
+
+mysql> with new as (select d.department_name,e.name,e.salary,rank() over(partition by d.department_name order by e.salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new where ranked=1;
++--------------------+---------------+----------+--------+
+| department_name    | name          | salary   | ranked |
++--------------------+---------------+----------+--------+
+| Data Science       | Frank Miller  | 95000.00 |      1 |
+| HR                 | Jack Thompson | 77000.00 |      1 |
+| Interns            | Henry Garcia  | 35000.00 |      1 |
+| IT                 | David Wilson  | 82000.00 |      1 |
+| Project Management | Liam Anderson | 92000.00 |      1 |
++--------------------+---------------+----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select d.department_name,e.name,e.salary from employees e inner join departments d on e.employee_id= d.employee_id partition by d.department_name order by e.salary desc limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near 'partition by d.department_name order by e.salary desc limit 1' at line 1
+mysql> select d.department_name,e.name,e.salary from employees e inner join departments d on e.employee_id= d.employee_id group by d.department_name order by e.salary desc limit 1;
+ERROR 1055 (42000): Expression #2 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'emp_task.e.name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select d.department_name,e.salary from employees e inner join departments d on e.employee_id= d.employee_id group by d.department_name order by e.salary desc limit 1;
+ERROR 1055 (42000): Expression #2 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'emp_task.e.salary' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select d.department_name,max(e.salary) from employees e inner join departments d on e.employee_id= d.employee_id group by d.department_name order by e.salary desc limit 1;
+ERROR 1055 (42000): Expression #1 of ORDER BY clause is not in GROUP BY clause and containsnonaggregated column 'emp_task.e.salary' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select name,role,salary as highest_earn_intern from employees where role='intern' order by salary desc limit 1;
++--------------+--------+---------------------+
+| name         | role   | highest_earn_intern |
++--------------+--------+---------------------+
+| Henry Garcia | Intern |            35000.00 |
++--------------+--------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> with new as(select name,role,salary,rank() over(order by salary desc) as ranked fromemployees where role='intern')
+    -> select name,role,salary from new where ranked=1;
++--------------+--------+----------+
+| name         | role   | salary   |
++--------------+--------+----------+
+| Henry Garcia | Intern | 35000.00 |
++--------------+--------+----------+
+1 row in set (0.00 sec)
+
+mysql> with new as (select name,salary,rank() over(order by salary desc) as ranked from employees)
+    -> select * from employees where ranked=3;
+ERROR 1054 (42S22): Unknown column 'ranked' in 'where clause'
+mysql> with new as (select name,salary,rank() over(order by salary desc) as ranked from employees)
+    -> select * from new where ranked=3;
++-----------+----------+--------+
+| name      | salary   | ranked |
++-----------+----------+--------+
+| Bob Brown | 90000.00 |      3 |
++-----------+----------+--------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary from employees order by salary desc limit 1 offset 2;
++-----------+----------+
+| name      | salary   |
++-----------+----------+
+| Bob Brown | 90000.00 |
++-----------+----------+
+1 row in set (0.00 sec)
+
+mysql> with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(order by total_salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new ;
+ERROR 1054 (42S22): Unknown column 'total_salary' in 'window order by'
+mysql> with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(order by total_salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> ^C
+mysql> with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(order by sum(e.salary) desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new ;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'emp_task.d.department_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(partition by d.department order by total_salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new ;
+ERROR 1054 (42S22): Unknown column 'd.department' in 'window partition by'
+mysql> with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(partition by d.department_name order by total_salary desc) as ranked from employees e inner joindepartments d on e.employee_id=d.employee_id)
+    -> select * from new ;
+ERROR 1054 (42S22): Unknown column 'total_salary' in 'window order by'
+mysql> with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(partition by d.department order by sum(e.salary) desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new ;
+ERROR 1054 (42S22): Unknown column 'd.department' in 'window partition by'
+mysql> with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(partition by d.department_name order by sum(e.salary) desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new ;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'emp_task.d.department_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(order by sum(e.salary) desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id group by d.department_name)
+    -> select * from new ;
++--------------------+--------------+--------+
+| department_name    | total_salary | ranked |
++--------------------+--------------+--------+
+| Project Management |    254000.00 |      1 |
+| IT                 |    243000.00 |      2 |
+| Data Science       |    236000.00 |      3 |
+| HR                 |    212000.00 |      4 |
+| Interns            |     97000.00 |      5 |
++--------------------+--------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select e.name,d.department_name from employees e inner join departments d on e.employee_id=d.employee_id where d.department=(select,e.name,d.department where d.department='IT');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near ',e.name,d.department where d.department='IT')' at line 1
+mysql> select e.name,d.department_name from employees e inner join departments d on e.employee_id=d.employee_id where d.department_name=(select,e.name,d.department_name where d.department_name='IT');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that correspondsto your MySQL server version for the right syntax to use near ',e.name,d.department_name where d.department_name='IT')' at line 1
+mysql> select e.name,d.department_name from employees e inner join departments d on e.employee_id=d.employee_id where d.department_name=(select e.name,d.department_name where d.department_name='IT');
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> SELECT e2.name, d.department_name
+    -> FROM employees e1
+    -> JOIN departments d ON e1.employee_id = d.employee_id
+    -> JOIN employees e2 ON e2.department_id = d.department_id
+    -> WHERE e1.name = 'John Smith' AND e2.name != 'John Smith';
+ERROR 1054 (42S22): Unknown column 'e2.department_id' in 'on clause'
+mysql> select name,salary from employees where salary>(select name,salary from employees where name="Jane Doe");
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> select name,salary from employees where salary > (select name,salary from employees where name="Jane Doe");
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> select name,salary from employees where salary > (select salary from employees wherename="Jane Doe");
++-------------------+----------+
+| name              | salary   |
++-------------------+----------+
+| John Smith        | 80000.00 |
+| Bob Brown         | 90000.00 |
+| David Wilson      | 82000.00 |
+| Frank Miller      | 95000.00 |
+| Isabella Martinez | 81000.00 |
+| Jack Thompson     | 77000.00 |
+| Liam Anderson     | 92000.00 |
++-------------------+----------+
+7 rows in set (0.01 sec)
+
+mysql>

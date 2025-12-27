@@ -1,0 +1,44 @@
+
+
+
+1. If we give product name as Input we ger total sales amount as outpu create proc. 
+
+Delimiter ##
+create procedure product_sales_1 (IN a1 varchar(15)) 
+Begin
+select sum(s.total) from products p join sales s on p.Product_id=s.product_id where p.name = a1; 
+End ##
+Delimiter ;
+
+
+call product_sales_1('smartphone');
+
+
+2. In Employee table create a procedure to get salary for input employee ID (use both IN amd OUT perameters)
+
+select * from employee;
+
+delimiter ##
+create procedure find_salary (IN a3 int(5), OUT aa int(5))
+BEGIN
+select salary into aa from employee where employee_id = a3;
+END ##
+delimiter ;
+
+SET @nd = 0;
+call find_salary (10, @nd);
+select @nd as salary;
+
+
+
+3. Get the all recordes from table1 and table 2 (price and sales) with the input of order ID
+
+
+Delimiter ##
+Create procedure pp1(IN ord_id int)
+Begin
+select s.*, p.name, p.price from sales s join products p on s.product_id=p.Product_id where s.order_id = ord_id;
+END ##
+Delimiter ;
+
+call pp1(31);

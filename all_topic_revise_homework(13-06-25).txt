@@ -1,0 +1,97 @@
+all_topic_revise_homework(13-06-25)
+
+1.total salary for spending for data analyst?
+
+select role,sum(salary) as da_total_salary from employees where role="data analyst";
+
+2.i need the count of the employee who are working  above 30?
+
+select count(*) from employees where age > 30;
+
+3.i need the data of the employee who currently joined in this company?
+
+ select name,joining_date from employees where joining_date=(select max(joining_date) from employees);
+
+4.i need the data of the employee who joined in the company will starting?
+
+select name,joining_date from employees where joining_date=(select min(joining_date) from employees);
+
+5. i need the data of the employee who are working in data science with department name?
+
+select e.name,d.department_name from employees e inner join departments d on e.employee_id=d.employee_id where d.department_name='data science';
+
+6.find the employee namw who is getting salary above the average salary of the company(no joins)?
+
+select name,salary from employees where salary>(select avg(salary) from employees);
+
+7.list of all employees who with department id and name who is currently in this company?
+
+select e.employee_id,e.name,d.department_id,d.department_name from employees e inner join departments d on e.employee_id=d.employee_id;
+
+8.max salary for each department ?
+
+select d.department_name,max(e.salary) from employees e inner join departments d on e.employee_id=d.employee_id group by d.department_name;
+
+9.min salary for each department?
+select d.department_name,min(e.salary) from employees e inner join departments d on e.employee_id=d.employee_id group by d.department_name;
+
+10.details of employee who is working in project_management with department name?
+
+select e.*,d.department_name from employees e inner join departments d on e.employee_id=d.employee_id where d.department_name='project management';
+
+11.Write a SQL query to list all departments and their employees, including departments that have no employees using a RIGHT JOIN
+
+select d.department_id,d.department_name,e.employee_id,e.name from employees e right join departments d on e.employee_id=d.employee_id;
+
+12.How can you find the average salary of employees in each department?
+select d.department_name,avg(e.salary) from employees e inner join departments d on e.employee_id=d.employee_id group by d.department_name;
+
+13.What happens if you try to join two tables without a common column?
+
+If you try to join two tables without a common column, SQL performs a Cartesian product (also called a cross join by default), where every row from the first table is combined with every row from the second table.
+
+14.find the third highest salary we pay?(limit and rank)
+
+select name,salary from employees order by salary desc limit 1 offset 2;
+
+with new as (select name,salary,rank() over(order by salary desc) as ranked from employees)
+    -> select * from new where ranked=3;
+
+15.rank according to the department ?
+
+
+select d.department_name,sum(e.salary) as total_salary from employees e inner join departments d on e.employee_id=d.employee_id group by d.department_name order by total_salary desc;
+
+with new as(select d.department_name,sum(e.salary) as total_salary ,rank() over(order by sum(e.salary) desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id group by d.department_name)
+    -> select * from new ;
+
+16.rank according to the department ?
+select d.department_name,max(e.salary) from employees e inner join departments d on e.employee_id=d.employee_id group by d.department_name
+
+17.find the highest salary getter for each department(use all the method you know)
+
+with new as (select d.department_name,e.name,e.salary,rank() over(partition by d.department_name order by e.salary desc) as ranked from employees e inner join departments d on e.employee_id=d.employee_id)
+    -> select * from new where ranked=1;
+
+
+18.which interns receive highest salary?
+
+select name,role,salary as highest_earn_intern from employees where role='intern' order by salary desc limit 1;
+
+
+with new as(select name,role,salary,rank() over(order by salary desc) as ranked from employees where role='intern')
+    -> select name,role,salary from new where ranked=1;
+
+19.Writes a SQL query to find the names of employees who work in the same department with "John Smith". (s/j)
+
+20.Write a SQL query to list all employees who have a salary greater than the salary of "Jane Doe".(s/j)
+
+select name,salary from employees where salary > (select salary from employees where name="Jane Doe");
+
+
+
+
+
+
+
+

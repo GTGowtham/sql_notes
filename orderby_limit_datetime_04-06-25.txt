@@ -1,0 +1,63 @@
+1)order by
+
+1)ascending:
+ select * from data order by sales;
+2)descending:
+ select * from  data order by sales desc;
+
+2)limit:
+
+highest sales:
+*)select * from data order by sales desc limit 3;
+
+lowest sales:
+ select * from data order by sales limit 3;
+
+
+second highest sales:
+
+note:new concept alert: offset
+
+select * from data order by sales desc limit 1 offset 1;
+
+
+date_time functions:
+1)curdate
+2)curtime
+3)year
+4)datediff
+5)timestaampdiff
+
+currentdate
+1)select curdate();
+
+currentime
+2)select curtime();
+
+                set-1
+i need to know how many years emp work
+i need to know how many days my emp work 
+i need to find emp joined after 2021 
+i need to find working emp more than four years
+i need to find emp join after June 2021
+
+
+                 set-1 answer
+              
+1)SELECT name, TIMESTAMPDIFF(YEAR, joining_date, CURDATE()) AS year_worked FROM employee;
+
+2)select name,timestampdiff(day,joining_date,curdate()) as days_worked from employee;
+
+3)select name,joining_date from employee where year(joining_date)>2021;
+
+4)select name,joining_date,timestampdiff(year,joining_date,curdate()) as work_more_than_four_yr from employee where timestampdiff(year,joining_date,curdate());
+
+5)select name,joining_date from employee where joining_date>2021-06-30;
+
+
+1)datediff example (for calculating days worked):
+select name,joining_date,datediff(curdate(),joining_date) as days_worked from employee;
+
+
+
+
